@@ -63,7 +63,19 @@ body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 .itemImg{width:150px;height:125px;border-radius:14px;overflow:hidden;position:relative;flex-shrink:0}
 .itemImg img{width:100%;height:100%;object-fit:cover}
 .plus{position:absolute;bottom:8px;left:8px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:26px;box-shadow:0 2px 8px #0003}
-#cart{position:fixed;bottom:72px;left:16px;right:16px;background:#e64a19;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6;font-weight:bold}
+#cart{position:fixed;bottom:72px;left:16px;right:16px;background:#e64a19;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6;font-weight:bold;cursor:pointer}
+#sheet{display:none;position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding:16px 16px 110px}
+.sheetHead{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:bold;margin-bottom:8px}
+.close{border:0;background:#f3f3f3;border-radius:50%;width:42px;height:42px;font-size:20px}
+.crow{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #eee}
+.crow img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px}
+.totalRow{display:flex;justify-content:space-between;padding:10px 0;font-size:17px}
+.grand{font-size:21px;font-weight:bold;border-top:1px solid #eee;margin-top:6px;padding-top:16px}
+input,textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:14px;margin-top:12px;font-size:16px;font-family:Arial}
+#confirm{position:fixed;bottom:16px;left:16px;right:16px;background:#e64a19;color:#fff;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:bold;z-index:21}
+.empty{text-align:center;color:#888;padding:60px 0;font-size:18px}
 </style>
 </head>
 <body>
@@ -105,7 +117,21 @@ body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 <div id="menu"></div>
 </div>
 
-<div id="cart"><span id="cartText"></span><span>شوف السلة 🧺</span></div>
+<div id="cart" onclick="openCart()"><span id="cartText"></span><span>شوف السلة 🧺</span></div>
+
+<div id="sheet">
+<div class="sheetHead"><button class="close" onclick="closeCart()">→</button>سلة الطلب</div>
+<div id="cartItems"></div>
+<div id="cartTotals"></div>
+<div id="form">
+<input id="cname" placeholder="الاسم">
+<input id="cphone" placeholder="رقم الموبايل" type="tel">
+<input id="caddress" placeholder="العنوان بالتفصيل">
+<textarea id="cnote" placeholder="ملاحظة (اختياري)"></textarea>
+</div>
+<button id="confirm" onclick="checkout()">أكد الطلب عبر واتساب</button>
+</div>
+
 <div class="bottom">
 <div><b>🏠<br>الرئيسية</b></div><div>♡<br>المفضلة</div>
 <div>🛍️<br>طلباتك</div><div>👤<br>حسابك</div>
@@ -148,9 +174,9 @@ const items=[
 ["بطاطا مقلية",15000,"1573080496219-bb080dd4f877","بطاطا ذهبية - بهارات خاصة"],
 ["سلطة فواكه",20000,"1551024506-0bccd828d307","قطع فواكه موسمية - قشطة - عسل"]
 ];
-let count=0,total=0;
+let cart={},currentStore="",delivery=10000;
 function openStore(i){
-let r=restaurants[i];
+let r=restaurants[i];currentStore=r[0];
 document.getElementById("home").style.display="none";
 document.getElementById("store").style.display="block";
 document.getElementById("coverImg").src=U(r[1]);
@@ -158,24 +184,62 @@ document.getElementById("storeLogo").src=U(r[1]);
 document.getElementById("storeName").innerText=r[0];
 document.getElementById("storeRating").innerText=r[2]+" ⭐";
 document.getElementById("storeMeta").innerText="🕐 "+r[3]+" • 🛵 من "+r[4];
-document.getElementById("menu").innerHTML=items.map(x=>
+document.getElementById("menu").innerHTML=items.map((x,i)=>
 `<div class="item">
 <div class="itemInfo"><div class="itemName">${x[0]}</div>
 <div class="desc">${x[3]}</div>
 <div class="price">${x[1].toLocaleString()} SYP</div></div>
 <div class="itemImg"><img src="${U(x[2])}">
-<button class="plus" onclick="add(${x[1]})">+</button></div></div>`).join("");
+<button class="plus" onclick="add(${i})">+</button></div></div>`).join("");
 window.scrollTo(0,0);
 }
 function goHome(){
 document.getElementById("store").style.display="none";
 document.getElementById("home").style.display="block";
 }
-function add(p){
-count++;total+=p;
-let c=document.getElementById("cart");
-c.style.display="flex";
+function totals(){
+let count=0,total=0;
+for(let i in cart){count+=cart[i];total+=items[i][1]*cart[i]}
+return[count,total];
+}
+function add(i){cart[i]=(cart[i]||0)+1;updateBar()}
+function updateBar(){
+let[count,total]=totals(),c=document.getElementById("cart");
+c.style.display=count?"flex":"none";
 document.getElementById("cartText").innerText=count+" غرض • "+total.toLocaleString()+" ل.س";
+}
+function openCart(){renderCart();document.getElementById("sheet").style.display="block"}
+function closeCart(){document.getElementById("sheet").style.display="none"}
+function changeQty(i,d){
+cart[i]+=d;if(cart[i]<=0)delete cart[i];
+updateBar();renderCart();
+}
+function renderCart(){
+let[count,total]=totals(),box=document.getElementById("cartItems");
+if(!count){box.innerHTML='<div class="empty">سلتك فاضية 🧺</div>'}
+else{box.innerHTML=Object.keys(cart).map(i=>`
+<div class="crow"><img src="${U(items[i][2])}">
+<div style="flex:1"><b>${items[i][0]}</b>
+<div class="meta">${items[i][1].toLocaleString()} ل.س</div></div>
+<div class="qty"><button onclick="changeQty(${i},-1)">−</button>
+<b>${cart[i]}</b><button onclick="changeQty(${i},1)">+</button></div></div>`).join("")}
+document.getElementById("cartTotals").innerHTML=count?`
+<div class="totalRow"><span>المجموع الفرعي</span><span>${total.toLocaleString()} ل.س</span></div>
+<div class="totalRow"><span>أجرة التوصيل</span><span>${delivery.toLocaleString()} ل.س</span></div>
+<div class="totalRow grand"><span>المجموع الكلي</span><span>${(total+delivery).toLocaleString()} ل.س</span></div>`:"";
+document.getElementById("form").style.display=count?"block":"none";
+document.getElementById("confirm").style.display=count?"block":"none";
+}
+function checkout(){
+let name=cname.value.trim(),phone=cphone.value.trim(),address=caddress.value.trim();
+if(!name||!phone||!address){alert("عبي الاسم والرقم والعنوان");return}
+let[count,total]=totals();
+let lines=Object.keys(cart).map(i=>"- "+items[i][0]+" × "+cart[i]+" = "+(items[i][1]*cart[i]).toLocaleString()+" ل.س");
+let msg="طلب جديد من أوردرنا أسرع\nالمطعم: "+currentStore+"\n\n"+lines.join("\n")+
+"\n\nالمجموع: "+total.toLocaleString()+" ل.س\nالتوصيل: "+delivery.toLocaleString()+
+" ل.س\nالمجموع الكلي: "+(total+delivery).toLocaleString()+" ل.س\n\nالاسم: "+name+
+"\nالرقم: "+phone+"\nالعنوان: "+address+"\nملاحظة: "+cnote.value;
+window.open("https://wa.me/963900000000?text="+encodeURIComponent(msg));
 }
 </script>
 </body>
