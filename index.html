@@ -2,280 +2,313 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أوردرنا أسرع</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deliverio SY</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#fff;padding-bottom:85px;color:#111}
-.top{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
-.loc{font-size:17px;font-weight:bold}
-.more{border:1px solid #ddd;border-radius:25px;padding:8px 16px;cursor:pointer}
-.search{margin:8px 16px;background:#f3f3f3;border-radius:14px;padding:15px;color:#888;display:flex;justify-content:space-between}
-.banner{margin-top:12px;height:175px;position:relative;overflow:hidden}
-.banner img{width:100%;height:100%;object-fit:cover}
-.bannerText{position:absolute;inset:0;background:linear-gradient(to left,#0009,transparent);color:#fff;padding:22px}
-.bannerText h2{margin:0 0 6px;font-size:24px}
-.dots{position:absolute;bottom:10px;right:0;left:0;text-align:center;color:#fff;letter-spacing:4px;font-size:10px}
-.cats{display:flex;gap:16px;overflow:auto;padding:18px 16px 10px}
-.cat{text-align:center;min-width:74px;font-size:15px}
-.cat img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin-bottom:7px;border:2px solid #e3f2fd}
-.filters{display:flex;gap:8px;overflow:auto;padding:8px 16px 14px}
-.chip{border:1px solid #ddd;border-radius:22px;padding:10px 16px;white-space:nowrap;font-size:15px;background:#fff}
-.section{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 12px}
-.section h3{margin:0;font-size:21px}
-.section span{color:#1565c0}
-.row{display:flex;gap:14px;overflow:auto;padding:0 16px 8px}
-.offer{min-width:255px;cursor:pointer}
-.offerPhoto{height:150px;border-radius:14px;overflow:hidden;position:relative}
-.offerPhoto img{width:100%;height:100%;object-fit:cover}
-.discount{position:absolute;top:0;left:0;background:#e53935;color:#fff;padding:7px 12px;font-weight:bold}
-.time{position:absolute;bottom:0;right:0;background:#000a;color:#fff;border-radius:12px 0 0 0;padding:8px 12px;font-size:16px}
-.offerName{font-weight:bold;font-size:17px;margin-top:9px}
-.meta{color:#777;font-size:14px;margin-top:3px}
-.small{min-width:240px;cursor:pointer}
-.smallPhoto{height:135px;border-radius:14px;overflow:hidden;position:relative}
-.smallPhoto img{width:100%;height:100%;object-fit:cover}
-.card{margin:0 16px 24px;cursor:pointer}
-.photo{height:190px;border-radius:14px;overflow:hidden;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover}
-.heart{position:absolute;top:12px;left:12px;background:#0005;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
-.under{display:flex;gap:10px;margin-top:10px;align-items:center}
-.logo{width:52px;height:52px;border-radius:50%;object-fit:cover}
-.name{font-weight:bold;font-size:18px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;text-align:center;font-size:13px;color:#999;z-index:5}
-.bottom b{color:#111}
-#store{display:none}
-.cover{height:250px;position:relative}
-.cover img{width:100%;height:100%;object-fit:cover}
-.back,.fav{position:absolute;top:14px;background:#0006;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;z-index:2}
-.back{left:14px}.fav{right:14px}
-.box{padding:16px;border-bottom:1px solid #eee}
-.storeHead{display:flex;align-items:center;gap:12px}
-.storeName{font-size:25px;font-weight:bold;flex:1}
-.rating{font-size:25px;font-weight:bold}
-.tabs{display:flex;gap:22px;overflow:auto;padding:16px;font-size:17px;color:#888;white-space:nowrap}
-.tabs b{color:#111;background:#f3f3f3;border-radius:22px;padding:9px 16px}
-.item{margin:0 16px;padding:18px 0;border-bottom:1px solid #eee;display:flex;gap:16px}
-.itemInfo{flex:1}
-.itemName{font-size:19px;font-weight:bold}
-.desc{color:#888;margin-top:6px;line-height:1.6}
-.price{font-size:18px;margin-top:10px}
-.itemImg{width:150px;height:125px;border-radius:14px;overflow:hidden;position:relative;flex-shrink:0}
-.itemImg img{width:100%;height:100%;object-fit:cover}
-.plus{position:absolute;bottom:8px;left:8px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:26px;box-shadow:0 2px 8px #0003}
-#cart{position:fixed;bottom:72px;left:16px;right:16px;background:#e64a19;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6;font-weight:bold;cursor:pointer}
-#sheet,#settings{display:none;position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding:16px 16px 110px}
-.sheetHead{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:bold;margin-bottom:8px}
-.close{border:0;background:#f3f3f3;border-radius:50%;width:42px;height:42px;font-size:20px}
-.crow{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #eee}
-.crow img{width:64px;height:64px;border-radius:12px;object-fit:cover}
+*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
+body{margin:0;background:#f6f6f6;color:#222}
+header{background:#ff6b00;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:26px}
+header p{margin:5px 0 0}
+.wrap{max-width:700px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0001;cursor:pointer}
+.card h2{margin:0 0 8px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:13px;background:#e8f7e8;color:#168016}
+.badge.closed{background:#fdeaea;color:#c0392b}
+.badge.soon{background:#fff3d6;color:#9a6a00}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:7px 0;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.chip{white-space:nowrap;border:0;padding:10px 16px;border-radius:25px;background:#fff;cursor:pointer;font-size:15px}
+.chip.active{background:#ff6b00;color:#fff}
+.item{background:#fff;border-radius:14px;padding:15px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001}
+.price{color:#ff6b00;font-weight:bold;margin-top:6px}
+.add{background:#ff6b00;color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:26px;cursor:pointer}
 .qty{display:flex;align-items:center;gap:10px}
-.qty button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px}
-.totalRow{display:flex;justify-content:space-between;padding:10px 0;font-size:17px}
-.grand{font-size:21px;font-weight:bold;border-top:1px solid #eee;margin-top:6px;padding-top:16px}
-label{display:block;margin-top:18px;font-weight:bold}
-input,textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:14px;margin-top:8px;font-size:16px;font-family:Arial}
-.bigBtn{position:fixed;bottom:16px;left:16px;right:16px;background:#e64a19;color:#fff;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:bold;z-index:21}
-.empty{text-align:center;color:#888;padding:60px 0;font-size:18px}
+.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#ff6b00;color:#fff;font-size:20px;cursor:pointer}
+#cartBtn{position:fixed;bottom:18px;right:18px;left:18px;max-width:660px;margin:auto;background:#168016;color:#fff;border:0;padding:17px;border-radius:16px;font-size:18px;font-weight:bold;cursor:pointer;display:none;z-index:20}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;overflow:auto}
+.box{background:#fff;max-width:650px;margin:25px auto;padding:20px;border-radius:18px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
+.total{font-size:19px;font-weight:bold}
+.order{width:100%;background:#25d366;color:#fff;border:0;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:12px}
+.close{float:left;background:#eee;border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.back{background:#fff;border:0;padding:10px 16px;border-radius:25px;cursor:pointer;margin-bottom:10px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 
-<div id="home">
-<div class="top"><div class="loc">📍 جرمانا، ريف دمشق</div><div class="more" onclick="openSettings()">⚙️ الإعدادات</div></div>
-<div class="search"><span>🔍 ابحث عن المطاعم والمتاجر</span><span>🎚️</span></div>
-<div class="banner">
-<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000">
-<div class="bannerText"><h2>يسعدنا انضمامك 🚀</h2><div>إلى عائلة أوردرنا أسرع!<br>والتوصيل مجاني على أول طلب</div></div>
-<div class="dots">● ○ ○ ○ ○</div>
-</div>
-<div class="cats" id="cats"></div>
-<div class="filters">
-<div class="chip">🏷️ العروض</div><div class="chip">⭐ الأعلى تقييماً</div>
-<div class="chip">⚡ توصيل سريع</div><div class="chip">🛵 توصيل مجاني</div>
-</div>
-<div class="section"><h3>العروض</h3><span>عرض الكل ‹</span></div>
-<div class="row" id="offers"></div>
-<div class="section"><h3>شائع الآن</h3><span>عرض الكل ‹</span></div>
-<div class="row" id="popular"></div>
-<div class="section"><h3>جميع المطاعم والمتاجر</h3></div>
-<div id="list"></div>
+<header>
+  <h1>Deliverio SY</h1>
+  <p>اطلب أكلك المفضل ويوصلك لباب البيت</p>
+</header>
+
+<div class="wrap" id="home">
+  <h2>المطاعم</h2>
+  <div class="card" onclick="openRestaurant()">
+    <h2>أبو تمام</h2>
+    <p>شاورما وغربي وبطاطا</p>
+    <span class="badge" id="openBadge"></span>
+    <span class="badge">التوصيل 100 ل.س</span>
+    <span class="badge">11 صباحاً - 2 ليلاً</span>
+  </div>
+
+  <div class="card">
+    <h2>القصور</h2>
+    <span class="badge soon">قريباً</span>
+  </div>
+
+  <div class="card">
+    <h2>الشامي الأصيل</h2>
+    <span class="badge soon">قريباً</span>
+  </div>
 </div>
 
-<div id="store">
-<div class="cover"><img id="coverImg">
-<button class="back" onclick="goHome()">←</button><button class="fav">♡</button></div>
-<div class="box">
-<div class="storeHead">
-<img class="logo" id="storeLogo">
-<div class="storeName" id="storeName"></div>
-<div class="rating" id="storeRating"></div>
-</div>
-<div class="meta" id="storeMeta" style="margin-top:10px;font-size:16px"></div>
-</div>
-<div class="tabs"><b>الأكثر مبيعاً</b><span>الوجبات</span><span>السندويش</span><span>الإضافات</span><span>المشروبات</span></div>
-<div class="section"><h3>الأكثر مبيعاً</h3></div>
-<div id="menu"></div>
+<div class="wrap hidden" id="restaurant">
+  <button class="back" onclick="goHome()">→ رجوع</button>
+  <h2>أبو تمام</h2>
+  <p>التوصيل 100 ل.س | الدوام 11 صباحاً - 2 ليلاً</p>
+  <input id="search" placeholder="دوّر على أكلة..." oninput="renderMenu()">
+  <div class="chips" id="chips"></div>
+  <div id="menu"></div>
+  <div style="height:90px"></div>
 </div>
 
-<div id="cart" onclick="openCart()"><span id="cartText"></span><span>شوف السلة 🧺</span></div>
+<button id="cartBtn" onclick="openCart()"></button>
 
-<div id="sheet">
-<div class="sheetHead"><button class="close" onclick="closeCart()">→</button>سلة الطلب</div>
-<div id="cartItems"></div>
-<div id="cartTotals"></div>
-<div id="form">
-<input id="cname" placeholder="الاسم">
-<input id="cphone" placeholder="رقم الموبايل" type="tel">
-<input id="caddress" placeholder="العنوان بالتفصيل">
-<textarea id="cnote" placeholder="ملاحظة (اختياري)"></textarea>
-</div>
-<button class="bigBtn" id="confirm" onclick="checkout()">أكد الطلب عبر واتساب</button>
-</div>
+<div class="modal" id="cartModal">
+  <div class="box">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>سلة الطلب</h2>
+    <div id="cartItems"></div>
+    <div class="row"><span>المجموع</span><b id="subTotal"></b></div>
+    <div class="row"><span>أجرة التوصيل</span><b>100 ل.س</b></div>
+    <div class="row total"><span>الإجمالي</span><span id="grandTotal"></span></div>
 
-<div id="settings">
-<div class="sheetHead"><button class="close" onclick="closeSettings()">→</button>الإعدادات ⚙️</div>
-<label>رقم واتساب استلام الطلبات</label>
-<input id="waInput" type="tel" placeholder="مثال: 0996532728">
-<div class="meta">حط الرقم متل ما هو، نحنا منضيف 963 لحالنا</div>
-<label>أجرة التوصيل (ل.س)</label>
-<input id="deliveryInput" type="number" placeholder="10000">
-<button class="bigBtn" onclick="saveSettings()">حفظ الإعدادات</button>
-</div>
+    <input id="custName" placeholder="اسمك">
+    <input id="custPhone" placeholder="رقم جوالك" type="tel">
+    <textarea id="custAddress" placeholder="عنوان التوصيل بالتفصيل"></textarea>
+    <textarea id="custNotes" placeholder="ملاحظات على الطلب، اختياري"></textarea>
 
-<div class="bottom">
-<div><b>🏠<br>الرئيسية</b></div><div>♡<br>المفضلة</div>
-<div>🛍️<br>طلباتك</div><div>👤<br>حسابك</div>
+    <button class="order" onclick="sendOrder()">تأكيد الطلب عبر واتساب</button>
+  </div>
 </div>
 
 <script>
-const U=id=>"https://images.unsplash.com/photo-"+id+"?w=900";
-const cats=[["برغر","1568901346375-23c9450c58cd"],["فروج","1532550907401-a500c9a57435"],["غربي","1571091718767-18b5b1457add"],["معجنات","1509440159596-0249088772ff"],["بيتزا","1513104890138-7c749659a591"],["حلويات","1551024506-0bccd828d307"],["قهوة","1509042239860-f550ce710b93"]];
-document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat"><img src="${U(c[1])}">${c[0]}</div>`).join("");
+const WHATSAPP = "963996532728";
+const DELIVERY = 100;
 
-const restaurants=[
-["معجنات المحبة - دويلعة","1513104890138-7c749659a591","4.34","48-53 دقيقة","100 SYP","10%"],
-["مطعم البرغر - جرمانا","1568901346375-23c9450c58cd","4.80","25-35 دقيقة","5,000 SYP","30%"],
-["فروج عالفحم - جرمانا","1532550907401-a500c9a57435","4.90","35-45 دقيقة","6,000 SYP","20%"],
-["بيتزا روما - باب توما","1574071318508-1cdbab80d002","4.60","30-40 دقيقة","7,000 SYP","17%"],
-["ابو عبدو - الصالحية","1551024506-0bccd828d307","4.33","45 دقيقة","100 SYP","15%"]
-];
-document.getElementById("offers").innerHTML=restaurants.map((r,i)=>
-`<div class="offer" onclick="openStore(${i})">
-<div class="offerPhoto"><img src="${U(r[1])}"><div class="discount">حسم ${r[5]}</div><div class="time">${r[3]}</div></div>
-<div class="offerName">${r[0]} ${r[2]} ⭐</div></div>`).join("");
+const MENU = {
+  "عروض الشاورما": [
+    ["صندويشة شاورما",125],
+    ["4 صندويشات كبار مع سرفيس",500],
+    ["4 وجبات عربي",1000]
+  ],
+  "شاورما": [
+    ["صندويشة شاورما عادية",175],
+    ["صندويشة شاورما حشوة زيادة",200],
+    ["صندويشة شاورما دبل",250],
+    ["صندويشة شاورما إكسترا",300],
+    ["صندويشة شاورما مع جبنة",300],
+    ["خرطوشة شاورما",100]
+  ],
+  "وجبات شاورما": [
+    ["وجبة عربي",300],
+    ["وجبة عربي دبل",500],
+    ["وجبة توشكا",400],
+    ["وجبة شاورما بانيه",350],
+    ["كيلو شاورما",1400],
+    ["نصف كيلو شاورما",700],
+    ["وجبة خراطيش",300],
+    ["وجبة فرط",400]
+  ],
+  "صندويش غربي": [
+    ["كريسبي",250],["فاهيتا",300],["غواصة",300],
+    ["مكسيكانو",300],["سكالوب",300],["زنجر",300],
+    ["ناغيت",300],["سوبريم",300],["أمريكان",300]
+  ],
+  "وجبات غربي": [
+    ["وجبة كريسبي",350],
+    ["وجبة فاهيتا",450],
+    ["وجبة ماكسكانو",450],
+    ["وجبة بانيه",350]
+  ],
+  "قسم البطاطا": [
+    ["صندويشة بطاطا",130],
+    ["صحن بطاطا كبير",250],
+    ["صحن بطاطا صغير",100],
+    ["صحن بطاطا وسط",150],
+    ["صندويشة بطاطا سمون",130],
+    ["صندويشة بطاطا دبل خبز",150],
+    ["صندويشة بطاطا خبز سياحي",130]
+  ]
+};
 
-document.getElementById("popular").innerHTML=[...restaurants].reverse().map((r,j)=>{
-let i=restaurants.length-1-j;
-return `<div class="small" onclick="openStore(${i})">
-<div class="smallPhoto"><img src="${U(r[1])}"><div class="time">${r[3]}</div></div>
-<div class="offerName">${r[0]} ${r[2]} ⭐</div></div>`}).join("");
+let currentCat = "الكل";
+let cart = {};
 
-document.getElementById("list").innerHTML=restaurants.map((r,i)=>
-`<div class="card" onclick="openStore(${i})">
-<div class="photo"><img src="${U(r[1])}"><div class="heart">♡</div><div class="time">${r[3]}</div></div>
-<div class="under"><img class="logo" src="${U(r[1])}">
-<div class="name" style="flex:1">${r[0]}</div>
-<div class="name">${r[2]} ⭐ ${r[4]}</div></div></div>`).join("");
-
-const items=[
-["وجبة برغر دبل",45000,"1568901346375-23c9450c58cd","برغر لحم - جبنة - بطاطا - كولا"],
-["بيتزا مارغريتا",38000,"1513104890138-7c749659a591","جبنة موزاريلا - صوص بندورة - ريحان"],
-["فروج مشوي",65000,"1532550907401-a500c9a57435","فروج كامل - ثوم - بطاطا - مخلل"],
-["بطاطا مقلية",15000,"1573080496219-bb080dd4f877","بطاطا ذهبية - بهارات خاصة"],
-["سلطة فواكه",20000,"1551024506-0bccd828d307","قطع فواكه موسمية - قشطة - عسل"]
-];
-let cart={},currentStore="";
-let waNumber=localStorage.getItem("waNumber")||"";
-let delivery=+localStorage.getItem("delivery")||10000;
-
-function openSettings(){
-waInput.value=waNumber;deliveryInput.value=delivery;
-settings.style.display="block";
+function isOpen(){
+  const h = new Date().getHours();
+  return h >= 11 || h < 2;
 }
-function closeSettings(){settings.style.display="none"}
-function cleanNumber(n){
-n=n.replace(/\D/g,"");
-if(n.startsWith("00963"))n=n.slice(2);
-else if(n.startsWith("0"))n="963"+n.slice(1);
-else if(!n.startsWith("963"))n="963"+n;
-return n;
+
+function updateBadge(){
+  const b = document.getElementById("openBadge");
+  if(isOpen()){
+    b.textContent = "مفتوح حالياً";
+    b.className = "badge";
+  }else{
+    b.textContent = "مغلق حالياً";
+    b.className = "badge closed";
+  }
 }
-function saveSettings(){
-if(!waInput.value.trim()){alert("حط رقم الواتساب");return}
-waNumber=cleanNumber(waInput.value);
-delivery=+deliveryInput.value||0;
-localStorage.setItem("waNumber",waNumber);
-localStorage.setItem("delivery",delivery);
-closeSettings();alert("انحفظت الإعدادات ✅");
+
+function openRestaurant(){
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("restaurant").classList.remove("hidden");
+  renderChips();
+  renderMenu();
+  window.scrollTo(0,0);
 }
-function openStore(i){
-let r=restaurants[i];currentStore=r[0];
-document.getElementById("home").style.display="none";
-document.getElementById("store").style.display="block";
-document.getElementById("coverImg").src=U(r[1]);
-document.getElementById("storeLogo").src=U(r[1]);
-document.getElementById("storeName").innerText=r[0];
-document.getElementById("storeRating").innerText=r[2]+" ⭐";
-document.getElementById("storeMeta").innerText="🕐 "+r[3]+" • 🛵 من "+r[4];
-document.getElementById("menu").innerHTML=items.map((x,i)=>
-`<div class="item">
-<div class="itemInfo"><div class="itemName">${x[0]}</div>
-<div class="desc">${x[3]}</div>
-<div class="price">${x[1].toLocaleString()} SYP</div></div>
-<div class="itemImg"><img src="${U(x[2])}">
-<button class="plus" onclick="add(${i})">+</button></div></div>`).join("");
-window.scrollTo(0,0);
-}
+
 function goHome(){
-document.getElementById("store").style.display="none";
-document.getElementById("home").style.display="block";
+  document.getElementById("restaurant").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
 }
-function totals(){
-let count=0,total=0;
-for(let i in cart){count+=cart[i];total+=items[i][1]*cart[i]}
-return[count,total];
+
+function renderChips(){
+  const cats = ["الكل", ...Object.keys(MENU)];
+  document.getElementById("chips").innerHTML = cats.map(c =>
+    `<button class="chip ${c===currentCat?'active':''}" onclick="setCat('${c}')">${c}</button>`
+  ).join("");
 }
-function add(i){cart[i]=(cart[i]||0)+1;updateBar()}
-function updateBar(){
-let[count,total]=totals(),c=document.getElementById("cart");
-c.style.display=count?"flex":"none";
-document.getElementById("cartText").innerText=count+" غرض • "+total.toLocaleString()+" ل.س";
+
+function setCat(c){
+  currentCat = c;
+  renderChips();
+  renderMenu();
 }
-function openCart(){renderCart();sheet.style.display="block"}
-function closeCart(){sheet.style.display="none"}
-function changeQty(i,d){
-cart[i]+=d;if(cart[i]<=0)delete cart[i];
-updateBar();renderCart();
+
+function key(cat,name,price){ return cat+"|"+name+"|"+price; }
+
+function renderMenu(){
+  const q = document.getElementById("search").value.trim();
+  let html = "";
+
+  for(const cat in MENU){
+    if(currentCat !== "الكل" && currentCat !== cat) continue;
+
+    const items = MENU[cat].filter(i => i[0].includes(q));
+    if(!items.length) continue;
+
+    html += `<h3>${cat}</h3>`;
+
+    items.forEach(([name,price])=>{
+      const k = key(cat,name,price);
+      const qty = cart[k] ? cart[k].qty : 0;
+
+      html += `
+      <div class="item">
+        <div>
+          <b>${name}</b>
+          <div class="price">${price} ل.س</div>
+        </div>
+        ${qty===0
+          ? `<button class="add" onclick="changeQty('${k}','${name}',${price},1)">+</button>`
+          : `<div class="qty">
+               <button onclick="changeQty('${k}','${name}',${price},-1)">-</button>
+               <b>${qty}</b>
+               <button onclick="changeQty('${k}','${name}',${price},1)">+</button>
+             </div>`
+        }
+      </div>`;
+    });
+  }
+
+  document.getElementById("menu").innerHTML =
+    html || "<p>ما لقينا هي الأكلة</p>";
 }
-function renderCart(){
-let[count,total]=totals(),box=document.getElementById("cartItems");
-if(!count){box.innerHTML='<div class="empty">سلتك فاضية 🧺</div>'}
-else{box.innerHTML=Object.keys(cart).map(i=>`
-<div class="crow"><img src="${U(items[i][2])}">
-<div style="flex:1"><b>${items[i][0]}</b>
-<div class="meta">${items[i][1].toLocaleString()} ل.س</div></div>
-<div class="qty"><button onclick="changeQty(${i},-1)">−</button>
-<b>${cart[i]}</b><button onclick="changeQty(${i},1)">+</button></div></div>`).join("")}
-document.getElementById("cartTotals").innerHTML=count?`
-<div class="totalRow"><span>المجموع الفرعي</span><span>${total.toLocaleString()} ل.س</span></div>
-<div class="totalRow"><span>أجرة التوصيل</span><span>${delivery.toLocaleString()} ل.س</span></div>
-<div class="totalRow grand"><span>المجموع الكلي</span><span>${(total+delivery).toLocaleString()} ل.س</span></div>`:"";
-document.getElementById("form").style.display=count?"block":"none";
-document.getElementById("confirm").style.display=count?"block":"none";
+
+function changeQty(k,name,price,delta){
+  if(!cart[k]) cart[k] = {name,price,qty:0};
+  cart[k].qty += delta;
+  if(cart[k].qty <= 0) delete cart[k];
+  renderMenu();
+  updateCartBtn();
 }
-function checkout(){
-if(!waNumber){alert("لسا ما حطيت رقم الواتساب بالإعدادات");closeCart();openSettings();return}
-let name=cname.value.trim(),phone=cphone.value.trim(),address=caddress.value.trim();
-if(!name||!phone||!address){alert("عبي الاسم والرقم والعنوان");return}
-let[count,total]=totals();
-let lines=Object.keys(cart).map(i=>"- "+items[i][0]+" × "+cart[i]+" = "+(items[i][1]*cart[i]).toLocaleString()+" ل.س");
-let msg="طلب جديد من أوردرنا أسرع\nالمطعم: "+currentStore+"\n\n"+lines.join("\n")+
-"\n\nالمجموع: "+total.toLocaleString()+" ل.س\nالتوصيل: "+delivery.toLocaleString()+
-" ل.س\nالمجموع الكلي: "+(total+delivery).toLocaleString()+" ل.س\n\nالاسم: "+name+
-"\nالرقم: "+phone+"\nالعنوان: "+address+"\nملاحظة: "+cnote.value;
-window.open("https://wa.me/"+waNumber+"?text="+encodeURIComponent(msg));
+
+function cartTotals(){
+  let count=0,total=0;
+  Object.values(cart).forEach(i=>{
+    count += i.qty;
+    total += i.qty * i.price;
+  });
+  return {count,total};
 }
+
+function updateCartBtn(){
+  const {count,total} = cartTotals();
+  const btn = document.getElementById("cartBtn");
+  if(count===0){
+    btn.style.display="none";
+  }else{
+    btn.style.display="block";
+    btn.textContent = `عرض السلة (${count}) - ${total + DELIVERY} ل.س`;
+  }
+}
+
+function openCart(){
+  const {total} = cartTotals();
+  document.getElementById("cartItems").innerHTML =
+    Object.values(cart).map(i=>`
+      <div class="row">
+        <span>${i.name} × ${i.qty}</span>
+        <b>${i.qty*i.price} ل.س</b>
+      </div>`).join("");
+
+  document.getElementById("subTotal").textContent = total+" ل.س";
+  document.getElementById("grandTotal").textContent = (total+DELIVERY)+" ل.س";
+  document.getElementById("cartModal").style.display="block";
+}
+
+function closeCart(){
+  document.getElementById("cartModal").style.display="none";
+}
+
+function sendOrder(){
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const notes = document.getElementById("custNotes").value.trim();
+
+  if(!name || !phone || !address){
+    alert("عبّي الاسم ورقم الجوال والعنوان");
+    return;
+  }
+
+  const {total} = cartTotals();
+  let msg = "طلب جديد من Deliverio SY\n";
+  msg += "المطعم: أبو تمام\n\n";
+
+  Object.values(cart).forEach(i=>{
+    msg += `- ${i.name} × ${i.qty} = ${i.qty*i.price} ل.س\n`;
+  });
+
+  msg += `\nالمجموع: ${total} ل.س`;
+  msg += `\nأجرة التوصيل: ${DELIVERY} ل.س`;
+  msg += `\nالإجمالي: ${total+DELIVERY} ل.س`;
+  msg += `\n\nالاسم: ${name}`;
+  msg += `\nرقم الجوال: ${phone}`;
+  msg += `\nالعنوان: ${address}`;
+  if(notes) msg += `\nملاحظات: ${notes}`;
+
+  window.open(
+    "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),
+    "_blank"
+  );
+}
+
+updateBadge();
 </script>
 </body>
 </html>
