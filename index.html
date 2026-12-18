@@ -3,11 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اوردرنااسرع</title>
+<title>أوردرنا أسرع</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f5f5f5;padding-bottom:75px}
+body{margin:0;background:#f5f5f5;padding-bottom:85px}
 .top{background:#fff;padding:14px}
+.brand{font-size:24px;font-weight:bold;color:#e64a19;margin-bottom:8px}
 .loc{font-size:13px;color:#666}
 .loc b{color:#111;font-size:16px}
 .search{margin-top:12px;background:#f1f1f1;border-radius:12px;padding:13px;color:#777}
@@ -17,18 +18,28 @@ body{margin:0;background:#f5f5f5;padding-bottom:75px}
 .cat{background:#fff;border-radius:14px;padding:14px;min-width:92px;text-align:center}
 h3{margin:20px 14px 10px}
 .row{display:flex;gap:12px;overflow:auto;padding:0 14px}
-.card{background:#fff;border-radius:16px;min-width:230px;overflow:hidden}
-.img{height:125px;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:48px}
+.card{background:#fff;border-radius:16px;min-width:230px;overflow:hidden;cursor:pointer}
+.img{height:125px;background:#ffe0d6;display:flex;align-items:center;justify-content:center;font-size:48px}
 .info{padding:12px}
 .name{font-weight:bold;font-size:17px}
 .meta{color:#666;font-size:13px;margin-top:5px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;text-align:center;font-size:12px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;text-align:center;font-size:12px;z-index:5}
 .active{color:#e64a19;font-weight:bold}
+#store{display:none}
+.cover{height:190px;background:linear-gradient(135deg,#e53935,#fb8c00);display:flex;align-items:center;justify-content:center;font-size:80px;position:relative}
+.back{position:absolute;top:14px;right:14px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+.box{background:#fff;margin:-25px 14px 14px;border-radius:18px;padding:16px;position:relative}
+.item{background:#fff;margin:10px 14px;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.price{color:#e64a19;font-weight:bold;margin-top:6px}
+.add{background:#e64a19;color:#fff;border:0;border-radius:12px;padding:10px 16px;font-size:16px}
+#cart{position:fixed;bottom:72px;left:14px;right:14px;background:#111;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6}
 </style>
 </head>
 <body>
+
+<div id="home">
 <div class="top">
-  <div style="font-size:24px;font-weight:bold;color:#e64a19;margin-bottom:8px">🚀 أوردرنا أسرع</div>
+<div class="brand">🚀 أوردرنا أسرع</div>
 <div class="loc">التوصيل إلى<br><b>جرمانا 📍</b></div>
 <div class="search">🔍 ابحث عن مطعم أو أكلة</div>
 </div>
@@ -49,16 +60,37 @@ h3{margin:20px 14px 10px}
 
 <h3>أعلى تقييماً ⭐</h3>
 <div class="row">
-<div class="card"><div class="img">🍔</div><div class="info"><div class="name">مطعم البرغر</div><div class="meta">⭐ 4.8 • 25 دقيقة • توصيل 5,000</div></div></div>
-<div class="card"><div class="img">🌯</div><div class="info"><div class="name">شاورما الشام</div><div class="meta">⭐ 4.7 • 20 دقيقة • توصيل مجاني</div></div></div>
-<div class="card"><div class="img">🍕</div><div class="info"><div class="name">بيتزا روما</div><div class="meta">⭐ 4.6 • 30 دقيقة • توصيل 7,000</div></div></div>
+<div class="card" onclick="openStore('مطعم البرغر','🍔','⭐ 4.8 • 25 دقيقة • توصيل 5,000')">
+<div class="img">🍔</div><div class="info"><div class="name">مطعم البرغر</div><div class="meta">⭐ 4.8 • 25 دقيقة • توصيل 5,000</div></div></div>
+
+<div class="card" onclick="openStore('شاورما الشام','🌯','⭐ 4.7 • 20 دقيقة • توصيل مجاني')">
+<div class="img">🌯</div><div class="info"><div class="name">شاورما الشام</div><div class="meta">⭐ 4.7 • 20 دقيقة • توصيل مجاني</div></div></div>
+
+<div class="card" onclick="openStore('بيتزا روما','🍕','⭐ 4.6 • 30 دقيقة • توصيل 7,000')">
+<div class="img">🍕</div><div class="info"><div class="name">بيتزا روما</div><div class="meta">⭐ 4.6 • 30 دقيقة • توصيل 7,000</div></div></div>
 </div>
 
 <h3>عروض اليوم 🔥</h3>
 <div class="row">
-<div class="card"><div class="img">🍗</div><div class="info"><div class="name">فروج عالفحم</div><div class="meta">خصم 20% اليوم</div></div></div>
-<div class="card"><div class="img">🍰</div><div class="info"><div class="name">حلويات النور</div><div class="meta">اشتري واحد وخود التاني</div></div></div>
+<div class="card" onclick="openStore('فروج عالفحم','🍗','خصم 20% اليوم')">
+<div class="img">🍗</div><div class="info"><div class="name">فروج عالفحم</div><div class="meta">خصم 20% اليوم</div></div></div>
+
+<div class="card" onclick="openStore('حلويات النور','🍰','اشتري واحد وخود التاني')">
+<div class="img">🍰</div><div class="info"><div class="name">حلويات النور</div><div class="meta">اشتري واحد وخود التاني</div></div></div>
 </div>
+</div>
+
+<div id="store">
+<div class="cover"><button class="back" onclick="goHome()">➜</button><span id="storeEmoji"></span></div>
+<div class="box">
+<div class="name" id="storeName"></div>
+<div class="meta" id="storeMeta"></div>
+</div>
+<h3>المنيو</h3>
+<div id="menu"></div>
+</div>
+
+<div id="cart"><span id="cartText"></span><b>شوف السلة 🧺</b></div>
 
 <div class="bottom">
 <div class="active">🏠<br>الرئيسية</div>
@@ -66,5 +98,38 @@ h3{margin:20px 14px 10px}
 <div>🧾<br>طلباتك</div>
 <div>👤<br>حسابك</div>
 </div>
+
+<script>
+let count=0,total=0;
+const items=[
+["وجبة برغر",45000,"🍔"],
+["بطاطا مقلية",15000,"🍟"],
+["كولا",8000,"🥤"],
+["سلطة",12000,"🥗"]
+];
+function openStore(name,emoji,meta){
+document.getElementById("home").style.display="none";
+document.getElementById("store").style.display="block";
+document.getElementById("storeName").innerText=name;
+document.getElementById("storeEmoji").innerText=emoji;
+document.getElementById("storeMeta").innerText=meta;
+let html="";
+items.forEach(i=>{
+html+=`<div class="item"><div><b>${i[2]} ${i[0]}</b><div class="price">${i[1].toLocaleString()} ل.س</div></div><button class="add" onclick="add(${i[1]})">ضيف +</button></div>`;
+});
+document.getElementById("menu").innerHTML=html;
+window.scrollTo(0,0);
+}
+function goHome(){
+document.getElementById("store").style.display="none";
+document.getElementById("home").style.display="block";
+}
+function add(price){
+count++;total+=price;
+let cart=document.getElementById("cart");
+cart.style.display="flex";
+document.getElementById("cartText").innerText=count+" غرض • "+total.toLocaleString()+" ل.س";
+}
+</script>
 </body>
 </html>
