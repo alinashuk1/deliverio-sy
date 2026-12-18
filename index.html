@@ -6,127 +6,137 @@
 <title>أوردرنا أسرع</title>
 <style>
 *{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#fff;padding-bottom:85px;color:#111}
-.top{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:23px;font-weight:bold;color:#e64a19}
-.loc{font-size:13px;color:#555}
-.loc b{color:#111;font-size:16px}
-.bell{font-size:22px}
-.search{margin:8px 16px;background:#f3f3f3;border-radius:14px;padding:14px;color:#888}
-.cats{display:flex;gap:14px;overflow:auto;padding:14px 16px}
-.cat{text-align:center;min-width:72px;font-size:13px}
-.circle{width:68px;height:68px;border-radius:50%;background:#fff3e0;display:flex;align-items:center;justify-content:center;font-size:34px;margin-bottom:6px}
-.filters{display:flex;gap:8px;overflow:auto;padding:2px 16px 12px}
-.chip{border:1px solid #ddd;border-radius:20px;padding:8px 14px;white-space:nowrap;font-size:13px}
-h3{margin:8px 16px 12px;font-size:20px}
-.card{margin:0 16px 22px;cursor:pointer}
-.photo{height:205px;border-radius:18px;position:relative;display:flex;align-items:center;justify-content:center;font-size:85px}
-.heart{position:absolute;top:12px;left:12px;background:#fff;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px}
-.time{position:absolute;bottom:12px;right:12px;background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:bold}
-.under{display:flex;gap:10px;margin-top:10px;align-items:flex-start}
-.logo{width:48px;height:48px;border-radius:50%;background:#ffe0d6;display:flex;align-items:center;justify-content:center;font-size:25px;flex-shrink:0}
-.name{font-weight:bold;font-size:17px}
-.meta{color:#777;font-size:13px;margin-top:3px;line-height:1.6}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;text-align:center;font-size:12px;z-index:5}
+body{margin:0;background:#f5f5f5;padding-bottom:85px}
+.top{background:#fff;padding:14px}
+.brand{font-size:24px;font-weight:bold;color:#e64a19;margin-bottom:8px}
+.loc{font-size:13px;color:#666}.loc b{color:#111;font-size:16px}
+.search{margin-top:12px;background:#f1f1f1;border-radius:12px;padding:13px;color:#777}
+.banner{margin:14px;background:linear-gradient(135deg,#e53935,#fb8c00);color:#fff;border-radius:18px;padding:22px}
+.banner h2{margin:0 0 6px}
+.cats{display:flex;gap:10px;overflow:auto;padding:0 14px}
+.cat{background:#fff;border-radius:14px;padding:14px;min-width:92px;text-align:center}
+h3{margin:20px 14px 10px}
+.row{display:flex;gap:12px;overflow:auto;padding:0 14px}
+.card{background:#fff;border-radius:16px;min-width:230px;overflow:hidden;cursor:pointer}
+.img{height:125px;background:#ffe0d6;display:flex;align-items:center;justify-content:center;font-size:48px}
+.info{padding:12px}.name{font-weight:bold;font-size:17px}
+.meta{color:#666;font-size:13px;margin-top:5px;line-height:1.6}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;text-align:center;font-size:12px;z-index:5}
 .active{color:#e64a19;font-weight:bold}
-#store{display:none}
-.cover{height:220px;display:flex;align-items:center;justify-content:center;font-size:90px;position:relative}
-.back{position:absolute;top:14px;right:14px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
-.box{background:#fff;margin:-25px 16px 14px;border-radius:18px;padding:16px;position:relative;box-shadow:0 2px 12px #0001}
-.item{background:#fff;margin:10px 16px;border:1px solid #eee;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.price{color:#e64a19;font-weight:bold;margin-top:6px}
-.add{background:#e64a19;color:#fff;border:0;border-radius:12px;padding:10px 16px}
-#cart{position:fixed;bottom:72px;left:16px;right:16px;background:#111;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6}
+#store{display:none;background:#fff;min-height:100vh}
+.cover{height:230px;background:linear-gradient(135deg,#ffcc80,#ff8a65);display:flex;align-items:center;justify-content:center;font-size:95px;position:relative}
+.back,.fav{position:absolute;top:14px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+.back{right:14px}.fav{left:14px}
+.box{background:#fff;margin:-28px 14px 6px;border-radius:20px;padding:18px;position:relative;box-shadow:0 3px 15px #0002}
+.storeName{font-size:23px;font-weight:bold}
+.badges{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.badge{background:#fff3e0;color:#e64a19;border-radius:20px;padding:7px 11px;font-size:13px;font-weight:bold}
+.menuCats{display:flex;gap:8px;overflow:auto;padding:14px}
+.chip{border:1px solid #ddd;border-radius:20px;padding:9px 15px;white-space:nowrap;font-size:14px}
+.chip.on{background:#e64a19;color:#fff;border-color:#e64a19;font-weight:bold}
+.item{margin:0 14px;padding:16px 0;border-bottom:1px solid #eee;display:flex;gap:14px;align-items:center}
+.foodImg{width:92px;height:92px;border-radius:16px;background:#fff3e0;display:flex;align-items:center;justify-content:center;font-size:44px;flex-shrink:0}
+.foodInfo{flex:1}
+.foodName{font-weight:bold;font-size:16px}
+.desc{color:#888;font-size:13px;margin-top:4px;line-height:1.5}
+.price{font-weight:bold;margin-top:8px}
+.add{background:#fff;color:#e64a19;border:1.5px solid #e64a19;border-radius:12px;padding:8px 14px;font-weight:bold}
+#cart{position:fixed;bottom:72px;left:14px;right:14px;background:#e64a19;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6;font-weight:bold}
 </style>
 </head>
 <body>
 
 <div id="home">
 <div class="top">
-<div>
 <div class="brand">🚀 أوردرنا أسرع</div>
-<div class="loc">التوصيل إلى <b>جرمانا 📍</b></div>
-</div>
-<div class="bell">🔔</div>
-</div>
-
+<div class="loc">التوصيل إلى<br><b>جرمانا 📍</b></div>
 <div class="search">🔍 ابحث عن مطعم أو أكلة</div>
-
+</div>
+<div class="banner"><h2>توصيل مجاني 🎉</h2><div>على أول طلب إلك</div></div>
 <div class="cats">
-<div class="cat"><div class="circle">🍔</div>برغر</div>
-<div class="cat"><div class="circle">🌯</div>شاورما</div>
-<div class="cat"><div class="circle">🍕</div>بيتزا</div>
-<div class="cat"><div class="circle">🍗</div>فروج</div>
-<div class="cat"><div class="circle">🍟</div>سناك</div>
-<div class="cat"><div class="circle">🍰</div>حلويات</div>
-<div class="cat"><div class="circle">☕</div>قهوة</div>
+<div class="cat">🍔<br>برغر</div><div class="cat">🍕<br>بيتزا</div>
+<div class="cat">🌯<br>شاورما</div><div class="cat">🍗<br>فروج</div>
+<div class="cat">🍰<br>حلويات</div><div class="cat">☕<br>قهوة</div>
 </div>
-
-<div class="filters">
-<div class="chip">⚙️ فرز</div>
-<div class="chip">🏷️ العروض</div>
-<div class="chip">⭐ الأعلى تقييماً</div>
-<div class="chip">⚡ توصيل سريع</div>
-<div class="chip">🛵 توصيل مجاني</div>
+<h3>أعلى تقييماً ⭐</h3>
+<div class="row">
+<div class="card" onclick="openStore('مطعم البرغر','🍔','⭐ 4.8','🕐 25 دقيقة','🛵 توصيل 5,000')"><div class="img">🍔</div><div class="info"><div class="name">مطعم البرغر</div><div class="meta">⭐ 4.8 • 25 دقيقة<br>توصيل 5,000</div></div></div>
+<div class="card" onclick="openStore('شاورما الشام','🌯','⭐ 4.7','🕐 20 دقيقة','🛵 توصيل مجاني')"><div class="img">🌯</div><div class="info"><div class="name">شاورما الشام</div><div class="meta">⭐ 4.7 • 20 دقيقة<br>توصيل مجاني</div></div></div>
+<div class="card" onclick="openStore('بيتزا روما','🍕','⭐ 4.6','🕐 30 دقيقة','🛵 توصيل 7,000')"><div class="img">🍕</div><div class="info"><div class="name">بيتزا روما</div><div class="meta">⭐ 4.6 • 30 دقيقة<br>توصيل 7,000</div></div></div>
 </div>
-
-<h3>كل المطاعم</h3>
-<div id="list"></div>
+<h3>عروض اليوم 🔥</h3>
+<div class="row">
+<div class="card" onclick="openStore('فروج عالفحم','🍗','⭐ 4.9','🕐 35 دقيقة','🏷️ خصم 20%')"><div class="img">🍗</div><div class="info"><div class="name">فروج عالفحم</div><div class="meta">خصم 20% اليوم</div></div></div>
+<div class="card" onclick="openStore('حلويات النور','🍰','⭐ 4.8','🕐 15 دقيقة','🛵 توصيل مجاني')"><div class="img">🍰</div><div class="info"><div class="name">حلويات النور</div><div class="meta">اشتري واحد وخود التاني</div></div></div>
+</div>
 </div>
 
 <div id="store">
-<div class="cover" id="cover"><button class="back" onclick="goHome()">➜</button><span id="storeEmoji"></span></div>
-<div class="box">
-<div class="name" id="storeName"></div>
-<div class="meta" id="storeMeta"></div>
+<div class="cover">
+<button class="back" onclick="goHome()">➜</button>
+<button class="fav">♡</button>
+<span id="storeEmoji"></span>
 </div>
-<h3>المنيو</h3>
+<div class="box">
+<div class="storeName" id="storeName"></div>
+<div class="meta">برغر • أميركي • جرمانا</div>
+<div class="badges">
+<span class="badge" id="b1"></span>
+<span class="badge" id="b2"></span>
+<span class="badge" id="b3"></span>
+</div>
+</div>
+
+<div class="menuCats">
+<div class="chip on">الأكثر مبيعاً 🔥</div>
+<div class="chip">الوجبات</div>
+<div class="chip">السندويش</div>
+<div class="chip">الإضافات</div>
+<div class="chip">المشروبات</div>
+</div>
+
+<h3>الأكثر مبيعاً 🔥</h3>
 <div id="menu"></div>
 </div>
 
-<div id="cart"><span id="cartText"></span><b>شوف السلة 🧺</b></div>
+<div id="cart"><span id="cartText"></span><span>شوف السلة 🧺</span></div>
 
 <div class="bottom">
-<div class="active">🏠<br>الرئيسية</div>
-<div>❤️<br>المفضلة</div>
-<div>🧾<br>طلباتك</div>
-<div>👤<br>حسابك</div>
+<div class="active">🏠<br>الرئيسية</div><div>❤️<br>المفضلة</div>
+<div>🧾<br>طلباتك</div><div>👤<br>حسابك</div>
 </div>
 
 <script>
-const restaurants=[
-["مطعم البرغر","🍔","4.8","25-35 دقيقة","توصيل 5,000 ل.س","برغر • أميركي","linear-gradient(135deg,#ffcc80,#ff8a65)"],
-["شاورما الشام","🌯","4.7","20-30 دقيقة","توصيل مجاني","شاورما • عربي","linear-gradient(135deg,#fff59d,#ffb74d)"],
-["بيتزا روما","🍕","4.6","30-40 دقيقة","توصيل 7,000 ل.س","بيتزا • إيطالي","linear-gradient(135deg,#ef9a9a,#e57373)"],
-["فروج عالفحم","🍗","4.9","35-45 دقيقة","توصيل 6,000 ل.س","فروج • مشاوي","linear-gradient(135deg,#ffab91,#ff7043)"],
-["حلويات النور","🍰","4.8","15-25 دقيقة","توصيل مجاني","حلويات • كيك","linear-gradient(135deg,#f8bbd0,#f48fb1)"]
+const items=[
+["وجبة برغر دبل",45000,"🍔","برغر لحم، جبنة، بطاطا وكولا"],
+["برغر كلاسيك",32000,"🍔","برغر لحم مع خس وبندورة وصوص خاص"],
+["بطاطا مقلية",15000,"🍟","بطاطا ذهبية مع بهارات"],
+["كولا",8000,"🥤","علبة 330 مل باردة"],
+["سلطة سيزر",18000,"🥗","خس، دجاج، جبنة بارميزان"]
 ];
-let html="";
-restaurants.forEach((r,i)=>{
-html+=`<div class="card" onclick="openStore(${i})">
-<div class="photo" style="background:${r[6]}">${r[1]}<div class="heart">♡</div><div class="time">${r[3]}</div></div>
-<div class="under"><div class="logo">${r[1]}</div>
-<div><div class="name">${r[0]} ⭐ ${r[2]}</div>
-<div class="meta">${r[5]}<br>🛵 ${r[4]}</div></div></div></div>`;
-});
-document.getElementById("list").innerHTML=html;
-
-const items=[["وجبة برغر",45000,"🍔"],["بطاطا مقلية",15000,"🍟"],["كولا",8000,"🥤"],["سلطة",12000,"🥗"]];
 let count=0,total=0;
-
-function openStore(i){
-let r=restaurants[i];
+function openStore(name,emoji,b1,b2,b3){
 document.getElementById("home").style.display="none";
 document.getElementById("store").style.display="block";
-document.getElementById("cover").style.background=r[6];
-document.getElementById("storeEmoji").innerText=r[1];
-document.getElementById("storeName").innerText=r[0]+" ⭐ "+r[2];
-document.getElementById("storeMeta").innerText=r[5]+" • "+r[3]+" • "+r[4];
-let m="";
-items.forEach(x=>{
-m+=`<div class="item"><div><b>${x[2]} ${x[0]}</b><div class="price">${x[1].toLocaleString()} ل.س</div></div><button class="add" onclick="add(${x[1]})">ضيف +</button></div>`;
+document.getElementById("storeName").innerText=name;
+document.getElementById("storeEmoji").innerText=emoji;
+document.getElementById("b1").innerText=b1;
+document.getElementById("b2").innerText=b2;
+document.getElementById("b3").innerText=b3;
+let html="";
+items.forEach(i=>{
+html+=`<div class="item">
+<div class="foodInfo">
+<div class="foodName">${i[0]}</div>
+<div class="desc">${i[3]}</div>
+<div class="price">${i[1].toLocaleString()} ل.س</div>
+</div>
+<div>
+<div class="foodImg">${i[2]}</div>
+<button class="add" onclick="add(${i[1]})">ضيف +</button>
+</div></div>`;
 });
-document.getElementById("menu").innerHTML=m;
+document.getElementById("menu").innerHTML=html;
 window.scrollTo(0,0);
 }
 function goHome(){
