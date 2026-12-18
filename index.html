@@ -77,7 +77,6 @@ body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 </style>
 </head>
 <body>
-
 <div id="home">
 <div class="top"><div class="loc">📍 زملكا، ريف دمشق</div><div class="more">🚗 المزيد</div></div>
 <div class="search"><span>🔍 ابحث عن المطاعم والمتاجر</span><span>🎚️</span></div>
@@ -123,7 +122,7 @@ body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 <h2>سلة الطلب</h2>
 <div id="cartItems"></div>
 <div class="line"><span>المجموع</span><b id="subTotal"></b></div>
-<div class="line"><span>أجرة التوصيل</span><b>100 ل.س</b></div>
+<div class="line"><span>أجرة التوصيل</span><b id="deliveryFee"></b></div>
 <div class="line" style="font-size:19px"><b>الإجمالي</b><b id="grandTotal"></b></div>
 <input id="custName" placeholder="اسمك">
 <input id="custPhone" placeholder="رقم جوالك" type="tel">
@@ -141,40 +140,18 @@ body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 <script>
 const U=id=>"https://images.unsplash.com/photo-"+id+"?w=900";
 const WHATSAPP="963996532728";
-const DELIVERY=100;
+let DELIVERY=100;
+let currentRestaurant=null;
+
+const ENDPOINT="https://fra.cloud.appwrite.io/v1";
+const PROJECT="6b24de6800105f998274";
+const DB="6b24df5900145663b423";
+const TABLES={categories:"6b24e69300141cc3ed05",restaurants:"6b24dfc000011e587c3c",products:"6b24e78400034b4777a0"};
 
 const cats=[["برغر","1568901346375-23c9450c58cd"],["فروج","1532550907401-a500c9a57435"],["غربي","1571091718767-18b5b1457add"],["معجنات","1509440159596-0249088772ff"],["بيتزا","1513104890138-7c749659a591"],["حلويات","1551024506-0bccd828d307"],["قهوة","1509042239860-f550ce710b93"]];
 document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat"><img src="${U(c[1])}">${c[0]}</div>`).join("");
 
-function isOpen(){
-  const h=new Date().getHours();
-  return h>=11 || h<2;
-}
-
-const restaurants=[
-{name:"أبو تمام - زملكا",img:"1529006557810-274b9b2fc783",rating:"4.90",time:"25-35 دقيقة",fee:"100 ل.س",discount:"عروض",active:true},
-{name:"القصور - زملكا",img:"1555396273-367ea4eb4db5",rating:"4.80",time:"قريباً",fee:"",discount:"قريباً",active:false},
-{name:"الشامي الأصيل - زملكا",img:"1540189549336-e6e99c629fe0",rating:"4.85",time:"قريباً",fee:"",discount:"قريباً",active:false}
-];
-
-document.getElementById("offers").innerHTML=restaurants.map((r,i)=>
-`<div class="offer" onclick="openStore(${i})">
-<div class="offerPhoto"><img src="${U(r.img)}"><div class="discount">${r.discount}</div><div class="time">${r.time}</div></div>
-<div class="offerName">${r.name} ${r.rating} ⭐</div></div>`).join("");
-
-document.getElementById("popular").innerHTML=restaurants.map((r,i)=>
-`<div class="small" onclick="openStore(${i})">
-<div class="smallPhoto"><img src="${U(r.img)}"><div class="time">${r.time}</div></div>
-<div class="offerName">${r.name} ${r.rating} ⭐</div></div>`).join("");
-
-document.getElementById("list").innerHTML=restaurants.map((r,i)=>
-`<div class="card" onclick="openStore(${i})">
-<div class="photo"><img src="${U(r.img)}"><div class="heart">♡</div>
-${r.active?"":'<div class="soon">قريباً</div>'}
-<div class="time">${r.active?(isOpen()?"مفتوح":"مغلق")+" • "+r.time:r.time}</div></div>
-<div class="under"><img class="logo" src="${U(r.img)}">
-<div class="name" style="flex:1">${r.name}</div>
-<div class="name">${r.rating} ⭐ ${r.fee}</div></div></div>`).join("");
+function isOpen(){const h=new Date().getHours();return h>=11||h<2;}
 
 const MENU={
 "عروض الشاورما":[["صندويشة شاورما",125],["4 صندويشات كبار مع سرفيس",500],["4 وجبات عربي",1000]],
@@ -184,164 +161,167 @@ const MENU={
 "وجبات غربي":[["وجبة كريسبي",350],["وجبة فاهيتا",450],["وجبة ماكسكانو",450],["وجبة بانيه",350]],
 "قسم البطاطا":[["صندويشة بطاطا",130],["صحن بطاطا كبير",250],["صحن بطاطا صغير",100],["صحن بطاطا وسط",150],["صندويشة بطاطا سمون",130],["صندويشة بطاطا دبل خبز",150],["صندويشة بطاطا خبز سياحي",130]]
 };
+const catImg={"عروض الشاورما":"1529006557810-274b9b2fc783","شاورما":"1529006557810-274b9b2fc783","وجبات شاورما":"1504674900247-0877df9cc836","صندويش غربي":"1571091718767-18b5b1457add","وجبات غربي":"1568901346375-23c9450c58cd","قسم البطاطا":"1573080496219-bb080dd4f877"};
 
-const catImg={
-"عروض الشاورما":"1529006557810-274b9b2fc783",
-"شاورما":"1529006557810-274b9b2fc783",
-"وجبات شاورما":"1504674900247-0877df9cc836",
-"صندويش غربي":"1571091718767-18b5b1457add",
-"وجبات غربي":"1568901346375-23c9450c58cd",
-"قسم البطاطا":"1573080496219-bb080dd4f877"
+let restaurants=[
+{name:"أبو تمام - زملكا",img:"1529006557810-274b9b2fc783",rating:"4.90",time:"25-35 دقيقة",fee:100,discount:"عروض",active:true,menu:MENU},
+{name:"القصور - زملكا",img:"1555396273-367ea4eb4db5",rating:"4.80",time:"قريباً",fee:0,discount:"قريباً",active:false,menu:{}},
+{name:"الشامي الأصيل - زملكا",img:"1540189549336-e6e99c629fe0",rating:"4.85",time:"قريباً",fee:0,discount:"قريباً",active:false,menu:{}}
+];
+
+function renderRestaurants(){
+document.getElementById("offers").innerHTML=restaurants.map((r,i)=>
+`<div class="offer" onclick="openStore(${i})">
+<div class="offerPhoto"><img src="${U(r.img)}"><div class="discount">${r.discount}</div><div class="time">${r.time}</div></div>
+<div class="offerName">${r.name} ${r.rating} ⭐</div></div>`).join("");
+document.getElementById("popular").innerHTML=restaurants.map((r,i)=>
+`<div class="small" onclick="openStore(${i})">
+<div class="smallPhoto"><img src="${U(r.img)}"><div class="time">${r.time}</div></div>
+<div class="offerName">${r.name} ${r.rating} ⭐</div></div>`).join("");
+document.getElementById("list").innerHTML=restaurants.map((r,i)=>
+`<div class="card" onclick="openStore(${i})">
+<div class="photo"><img src="${U(r.img)}"><div class="heart">♡</div>
+${r.active?"":'<div class="soon">قريباً</div>'}
+<div class="time">${r.active?(isOpen()?"مفتوح":"مغلق")+" • "+r.time:r.time}</div></div>
+<div class="under"><img class="logo" src="${U(r.img)}">
+<div class="name" style="flex:1">${r.name}</div>
+<div class="name">${r.rating} ⭐ ${r.fee?r.fee+" ل.س":""}</div></div></div>`).join("");
+}
+renderRestaurants();
+
+async function getRows(table){
+let r=await fetch(`${ENDPOINT}/tablesdb/${DB}/tables/${table}/rows`,{headers:{"X-Appwrite-Project":PROJECT}});
+let data=await r.json();
+if(!r.ok)throw new Error(data.message||r.status);
+return data.rows||[];
+}
+
+async function loadAppwrite(){
+try{
+let [dbCats,dbRestaurants,dbProducts]=await Promise.all([
+getRows(TABLES.categories),getRows(TABLES.restaurants),getRows(TABLES.products)
+]);
+if(!dbRestaurants.length)return;
+let catName={};
+dbCats.forEach(c=>catName[c.$id]=c.name);
+restaurants=dbRestaurants.map(r=>{
+let menu={};
+dbProducts.filter(p=>p.restaurant_id===r.$id&&p.is_available!==false).forEach(p=>{
+let cat=catName[p.category_id]||"المنيو";
+if(!menu[cat])menu[cat]=[];
+menu[cat].push([p.name,Number(p.price),p.description||""]);
+});
+return{
+name:r.name,description:r.description||"",address:r.address||"",
+img:"1529006557810-274b9b2fc783",rating:"4.90",time:"25-35 دقيقة",
+fee:Number(r.delivery_fee||0),discount:"جديد",active:r.is_open!==false,menu:menu
 };
+});
+renderRestaurants();
+console.log("Appwrite connected",restaurants);
+}catch(e){console.log("Appwrite error",e);}
+}
+loadAppwrite();
 
 let currentCat="الأكثر مبيعاً";
 let cart={};
 
 function openStore(i){
-  let r=restaurants[i];
-  if(!r.active){alert(r.name+" قريباً");return;}
-  document.getElementById("home").style.display="none";
-  document.getElementById("store").style.display="block";
-  document.getElementById("coverImg").src=U(r.img);
-  document.getElementById("storeLogo").src=U(r.img);
-  document.getElementById("storeName").innerText=r.name;
-  document.getElementById("storeRating").innerText=r.rating+" ⭐";
-  document.getElementById("storeMeta").innerText=
-    (isOpen()?"🟢 مفتوح حالياً":"🔴 مغلق حالياً")+
-    " • 🕐 11 صباحاً - 2 ليلاً • 🛵 التوصيل 100 ل.س";
-  renderTabs();
-  renderMenu();
-  window.scrollTo(0,0);
+let r=restaurants[i];
+if(!r.active){alert(r.name+" قريباً");return;}
+currentRestaurant=r;
+DELIVERY=r.fee||0;
+currentCat="الأكثر مبيعاً";
+document.getElementById("home").style.display="none";
+document.getElementById("store").style.display="block";
+document.getElementById("coverImg").src=U(r.img);
+document.getElementById("storeLogo").src=U(r.img);
+document.getElementById("storeName").innerText=r.name;
+document.getElementById("storeRating").innerText=r.rating+" ⭐";
+document.getElementById("storeMeta").innerText=
+(isOpen()?"🟢 مفتوح حالياً":"🔴 مغلق حالياً")+
+" • 🕐 11 صباحاً - 2 ليلاً • 🛵 التوصيل "+DELIVERY+" ل.س"+
+(r.address?" • 📍 "+r.address:"");
+renderTabs();renderMenu();window.scrollTo(0,0);
 }
-
 function goHome(){
-  document.getElementById("store").style.display="none";
-  document.getElementById("home").style.display="block";
+document.getElementById("store").style.display="none";
+document.getElementById("home").style.display="block";
 }
-
 function renderTabs(){
-  const tabs=["الأكثر مبيعاً",...Object.keys(MENU)];
-  document.getElementById("tabs").innerHTML=tabs.map(t=>
-    t===currentCat
-    ? `<b>${t}</b>`
-    : `<span onclick="setCat('${t}')">${t}</span>`
-  ).join("");
+const tabs=["الأكثر مبيعاً",...Object.keys(currentRestaurant.menu||{})];
+document.getElementById("tabs").innerHTML=tabs.map(t=>
+t===currentCat?`<b>${t}</b>`:`<span onclick="setCat('${t}')">${t}</span>`
+).join("");
 }
-
-function setCat(c){
-  currentCat=c;
-  renderTabs();
-  renderMenu();
-}
-
+function setCat(c){currentCat=c;renderTabs();renderMenu();}
 function renderMenu(){
-  document.getElementById("menuTitle").innerText=currentCat;
-  let list=[];
-
-  if(currentCat==="الأكثر مبيعاً"){
-    list=[
-      ["شاورما","صندويشة شاورما عادية",175],
-      ["شاورما","صندويشة شاورما حشوة زيادة",200],
-      ["وجبات شاورما","وجبة عربي",300],
-      ["عروض الشاورما","4 وجبات عربي",1000],
-      ["صندويش غربي","كريسبي",250],
-      ["قسم البطاطا","صندويشة بطاطا",130]
-    ];
-  }else{
-    list=MENU[currentCat].map(x=>[currentCat,x[0],x[1]]);
-  }
-
-  document.getElementById("menu").innerHTML=list.map(([cat,name,price])=>{
-    const k=cat+"|"+name+"|"+price;
-    const qty=cart[k]?cart[k].qty:0;
-    return `<div class="item">
-      <div class="itemInfo">
-        <div class="itemName">${name}</div>
-        <div class="desc">${cat}</div>
-        <div class="price">${price} ل.س</div>
-      </div>
-      <div class="itemImg"><img src="${U(catImg[cat])}">
-      ${qty===0
-        ? `<button class="plus" onclick="changeQty('${k}','${name}',${price},1)">+</button>`
-        : `<div class="qty">
-             <button onclick="changeQty('${k}','${name}',${price},-1)">-</button>
-             <span>${qty}</span>
-             <button onclick="changeQty('${k}','${name}',${price},1)">+</button>
-           </div>`}
-      </div>
-    </div>`;
-  }).join("");
+document.getElementById("menuTitle").innerText=currentCat;
+let menu=currentRestaurant.menu||{};
+let list=[];
+if(currentCat==="الأكثر مبيعاً"){
+Object.keys(menu).forEach(cat=>menu[cat].slice(0,2).forEach(x=>list.push([cat,x[0],x[1],x[2]||""])));
+}else{
+list=(menu[currentCat]||[]).map(x=>[currentCat,x[0],x[1],x[2]||""]);
 }
-
+document.getElementById("menu").innerHTML=list.map(([cat,name,price,desc])=>{
+const k=cat+"|"+name+"|"+price;
+const qty=cart[k]?cart[k].qty:0;
+return `<div class="item">
+<div class="itemInfo"><div class="itemName">${name}</div>
+<div class="desc">${desc||cat}</div><div class="price">${price} ل.س</div></div>
+<div class="itemImg"><img src="${U(catImg[cat]||"1504674900247-0877df9cc836")}">
+${qty===0
+?`<button class="plus" onclick="changeQty('${k}','${name}',${price},1)">+</button>`
+:`<div class="qty"><button onclick="changeQty('${k}','${name}',${price},-1)">-</button><span>${qty}</span><button onclick="changeQty('${k}','${name}',${price},1)">+</button></div>`}
+</div></div>`;
+}).join("")||"<div class='item'>ما في أكلات لسا</div>";
+}
 function changeQty(k,name,price,delta){
-  if(!cart[k])cart[k]={name,price,qty:0};
-  cart[k].qty+=delta;
-  if(cart[k].qty<=0)delete cart[k];
-  renderMenu();
-  updateCart();
+if(!cart[k])cart[k]={name,price,qty:0};
+cart[k].qty+=delta;
+if(cart[k].qty<=0)delete cart[k];
+renderMenu();updateCart();
 }
-
 function totals(){
-  let count=0,total=0;
-  Object.values(cart).forEach(i=>{
-    count+=i.qty;
-    total+=i.qty*i.price;
-  });
-  return{count,total};
+let count=0,total=0;
+Object.values(cart).forEach(i=>{count+=i.qty;total+=i.qty*i.price;});
+return{count,total};
 }
-
 function updateCart(){
-  const{count,total}=totals();
-  const c=document.getElementById("cart");
-  if(count===0){
-    c.style.display="none";
-  }else{
-    c.style.display="flex";
-    document.getElementById("cartText").innerText=
-      count+" غرض • "+(total+DELIVERY)+" ل.س مع التوصيل";
-  }
+const{count,total}=totals();
+const c=document.getElementById("cart");
+if(count===0){c.style.display="none";}
+else{c.style.display="flex";
+document.getElementById("cartText").innerText=count+" غرض • "+(total+DELIVERY)+" ل.س مع التوصيل";}
 }
-
 function openCart(){
-  const{total}=totals();
-  document.getElementById("cartItems").innerHTML=
-    Object.values(cart).map(i=>
-      `<div class="line"><span>${i.name} × ${i.qty}</span><b>${i.qty*i.price} ل.س</b></div>`
-    ).join("");
-  document.getElementById("subTotal").innerText=total+" ل.س";
-  document.getElementById("grandTotal").innerText=(total+DELIVERY)+" ل.س";
-  document.getElementById("cartModal").style.display="block";
+const{total}=totals();
+document.getElementById("cartItems").innerHTML=
+Object.values(cart).map(i=>`<div class="line"><span>${i.name} × ${i.qty}</span><b>${i.qty*i.price} ل.س</b></div>`).join("");
+document.getElementById("subTotal").innerText=total+" ل.س";
+document.getElementById("deliveryFee").innerText=DELIVERY+" ل.س";
+document.getElementById("grandTotal").innerText=(total+DELIVERY)+" ل.س";
+document.getElementById("cartModal").style.display="block";
 }
-
-function closeCart(){
-  document.getElementById("cartModal").style.display="none";
-}
-
+function closeCart(){document.getElementById("cartModal").style.display="none";}
 function sendOrder(){
-  const name=document.getElementById("custName").value.trim();
-  const phone=document.getElementById("custPhone").value.trim();
-  const address=document.getElementById("custAddress").value.trim();
-  const notes=document.getElementById("custNotes").value.trim();
-
-  if(!name||!phone||!address){
-    alert("عبّي الاسم ورقم الجوال والعنوان");
-    return;
-  }
-
-  const{total}=totals();
-  let msg="طلب جديد من أوردرنا أسرع\nالمطعم: أبو تمام - زملكا\n\n";
-  Object.values(cart).forEach(i=>{
-    msg+=`- ${i.name} × ${i.qty} = ${i.qty*i.price} ل.س\n`;
-  });
-  msg+=`\nالمجموع: ${total} ل.س`;
-  msg+=`\nأجرة التوصيل: ${DELIVERY} ل.س`;
-  msg+=`\nالإجمالي: ${total+DELIVERY} ل.س`;
-  msg+=`\n\nالاسم: ${name}`;
-  msg+=`\nرقم الجوال: ${phone}`;
-  msg+=`\nالعنوان: ${address}`;
-  if(notes)msg+=`\nملاحظات: ${notes}`;
-
-  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
+const name=document.getElementById("custName").value.trim();
+const phone=document.getElementById("custPhone").value.trim();
+const address=document.getElementById("custAddress").value.trim();
+const notes=document.getElementById("custNotes").value.trim();
+if(!name||!phone||!address){alert("عبّي الاسم ورقم الجوال والعنوان");return;}
+const{total}=totals();
+let msg="طلب جديد من أوردرنا أسرع\nالمطعم: "+(currentRestaurant?currentRestaurant.name:"")+"\n\n";
+Object.values(cart).forEach(i=>{msg+=`- ${i.name} × ${i.qty} = ${i.qty*i.price} ل.س\n`;});
+msg+=`\nالمجموع: ${total} ل.س`;
+msg+=`\nأجرة التوصيل: ${DELIVERY} ل.س`;
+msg+=`\nالإجمالي: ${total+DELIVERY} ل.س`;
+msg+=`\n\nالاسم: ${name}`;
+msg+=`\nرقم الجوال: ${phone}`;
+msg+=`\nالعنوان: ${address}`;
+if(notes)msg+=`\nملاحظات: ${notes}`;
+window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 }
 </script>
 </body>
