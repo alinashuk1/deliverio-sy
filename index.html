@@ -2,272 +2,314 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Deliverio SY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أوردرنا أسرع</title>
 <style>
-*{box-sizing:border-box;font-family:Tahoma,Arial,sans-serif}
-body{margin:0;background:#f6f6f6;color:#222}
-header{background:#ff6b00;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:26px}
-header p{margin:5px 0 0}
-.wrap{max-width:700px;margin:auto;padding:15px}
-.card{background:#fff;border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 2px 10px #0001;cursor:pointer}
-.card h2{margin:0 0 8px}
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:13px;background:#e8f7e8;color:#168016}
-.badge.closed{background:#fdeaea;color:#c0392b}
-.badge.soon{background:#fff3d6;color:#9a6a00}
-input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;margin:7px 0;font-size:16px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
-.chip{white-space:nowrap;border:0;padding:10px 16px;border-radius:25px;background:#fff;cursor:pointer;font-size:15px}
-.chip.active{background:#ff6b00;color:#fff}
-.item{background:#fff;border-radius:14px;padding:15px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #0001}
-.price{color:#ff6b00;font-weight:bold;margin-top:6px}
-.add{background:#ff6b00;color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:26px;cursor:pointer}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{width:34px;height:34px;border-radius:50%;border:0;background:#ff6b00;color:#fff;font-size:20px;cursor:pointer}
-#cartBtn{position:fixed;bottom:18px;right:18px;left:18px;max-width:660px;margin:auto;background:#168016;color:#fff;border:0;padding:17px;border-radius:16px;font-size:18px;font-weight:bold;cursor:pointer;display:none;z-index:20}
-.modal{display:none;position:fixed;inset:0;background:#0008;z-index:30;overflow:auto}
-.box{background:#fff;max-width:650px;margin:25px auto;padding:20px;border-radius:18px}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
-.total{font-size:19px;font-weight:bold}
-.order{width:100%;background:#25d366;color:#fff;border:0;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;cursor:pointer;margin-top:12px}
-.close{float:left;background:#eee;border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
-.back{background:#fff;border:0;padding:10px 16px;border-radius:25px;cursor:pointer;margin-bottom:10px}
-.hidden{display:none}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#fff;padding-bottom:85px;color:#111}
+.top{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.loc{font-size:17px;font-weight:bold}
+.more{border:1px solid #ddd;border-radius:25px;padding:8px 16px}
+.search{margin:8px 16px;background:#f3f3f3;border-radius:14px;padding:15px;color:#888;display:flex;justify-content:space-between}
+.banner{margin-top:12px;height:175px;position:relative;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover}
+.bannerText{position:absolute;inset:0;background:linear-gradient(to left,#0009,transparent);color:#fff;padding:22px}
+.bannerText h2{margin:0 0 6px;font-size:24px}
+.dots{position:absolute;bottom:10px;right:0;left:0;text-align:center;color:#fff;letter-spacing:4px;font-size:10px}
+.cats{display:flex;gap:16px;overflow:auto;padding:18px 16px 10px}
+.cat{text-align:center;min-width:74px;font-size:15px}
+.cat img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin-bottom:7px;border:2px solid #e3f2fd}
+.filters{display:flex;gap:8px;overflow:auto;padding:8px 16px 14px}
+.chip{border:1px solid #ddd;border-radius:22px;padding:10px 16px;white-space:nowrap;font-size:15px;background:#fff}
+.section{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 12px}
+.section h3{margin:0;font-size:21px}
+.section span{color:#1565c0}
+.row{display:flex;gap:14px;overflow:auto;padding:0 16px 8px}
+.offer{min-width:255px;cursor:pointer}
+.offerPhoto{height:150px;border-radius:14px;overflow:hidden;position:relative}
+.offerPhoto img{width:100%;height:100%;object-fit:cover}
+.discount{position:absolute;top:0;left:0;background:#e53935;color:#fff;padding:7px 12px;font-weight:bold}
+.time{position:absolute;bottom:0;right:0;background:#000a;color:#fff;border-radius:12px 0 0 0;padding:8px 12px;font-size:16px}
+.offerName{font-weight:bold;font-size:17px;margin-top:9px}
+.meta{color:#777;font-size:14px;margin-top:3px}
+.small{min-width:240px;cursor:pointer}
+.smallPhoto{height:135px;border-radius:14px;overflow:hidden;position:relative}
+.smallPhoto img{width:100%;height:100%;object-fit:cover}
+.card{margin:0 16px 24px;cursor:pointer}
+.photo{height:190px;border-radius:14px;overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover}
+.heart{position:absolute;top:12px;left:12px;background:#0005;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.under{display:flex;gap:10px;margin-top:10px;align-items:center}
+.logo{width:52px;height:52px;border-radius:50%;object-fit:cover}
+.name{font-weight:bold;font-size:18px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;text-align:center;font-size:13px;color:#999;z-index:5}
+.bottom b{color:#111}
+#store{display:none}
+.cover{height:250px;position:relative}
+.cover img{width:100%;height:100%;object-fit:cover}
+.back,.fav{position:absolute;top:14px;background:#0006;color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:20px;z-index:2}
+.back{left:14px}.fav{right:14px}
+.box{padding:16px;border-bottom:1px solid #eee}
+.storeHead{display:flex;align-items:center;gap:12px}
+.storeName{font-size:25px;font-weight:bold;flex:1}
+.rating{font-size:25px;font-weight:bold}
+.tabs{display:flex;gap:22px;overflow:auto;padding:16px;font-size:17px;color:#888;white-space:nowrap}
+.tabs b{color:#111;background:#f3f3f3;border-radius:22px;padding:9px 16px}
+.tabs span{padding:9px 4px;cursor:pointer}
+.item{margin:0 16px;padding:18px 0;border-bottom:1px solid #eee;display:flex;gap:16px}
+.itemInfo{flex:1}
+.itemName{font-size:19px;font-weight:bold}
+.desc{color:#888;margin-top:6px;line-height:1.6}
+.price{font-size:18px;margin-top:10px}
+.itemImg{width:150px;height:125px;border-radius:14px;overflow:hidden;position:relative;flex-shrink:0}
+.itemImg img{width:100%;height:100%;object-fit:cover}
+.plus{position:absolute;bottom:8px;left:8px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:26px;box-shadow:0 2px 8px #0003}
+.qty{position:absolute;bottom:8px;left:8px;background:#fff;border-radius:25px;display:flex;align-items:center;gap:12px;padding:5px 12px;box-shadow:0 2px 8px #0003;font-weight:bold}
+.qty button{border:0;background:#fff;font-size:22px;cursor:pointer}
+#cart{position:fixed;bottom:72px;left:16px;right:16px;background:#e64a19;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6;font-weight:bold;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;overflow:auto}
+.sheet{background:#fff;margin:20px 16px;border-radius:18px;padding:18px}
+.sheet input,.sheet textarea{width:100%;padding:14px;border:1px solid #ddd;border-radius:12px;margin:7px 0;font-size:16px}
+.line{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee}
+.orderBtn{width:100%;background:#25d366;color:#fff;border:0;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;margin-top:12px;cursor:pointer}
+.closeBtn{float:left;background:#f3f3f3;border:0;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.soon{position:absolute;top:12px;right:12px;background:#e64a19;color:#fff;padding:7px 14px;border-radius:20px;font-weight:bold}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Deliverio SY</h1>
-  <p>اطلب أكلك المفضل ويوصلك لباب البيت</p>
-</header>
-
-<div class="wrap" id="home">
-  <h2>المطاعم</h2>
-  <div class="card" onclick="openRestaurant()">
-    <h2>أبو تمام</h2>
-    <p>شاورما وغربي وبطاطا</p>
-    <span class="badge" id="openBadge"></span>
-    <span class="badge">التوصيل 100 ل.س</span>
-    <span class="badge">11 صباحاً - 2 ليلاً</span>
-  </div>
-
-  <div class="card">
-    <h2>القصور</h2>
-    <span class="badge soon">قريباً</span>
-  </div>
-
-  <div class="card">
-    <h2>الشامي الأصيل</h2>
-    <span class="badge soon">قريباً</span>
-  </div>
+<div id="home">
+<div class="top"><div class="loc">📍 زملكا، ريف دمشق</div><div class="more">🚗 المزيد</div></div>
+<div class="search"><span>🔍 ابحث عن المطاعم والمتاجر</span><span>🎚️</span></div>
+<div class="banner">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000">
+<div class="bannerText"><h2>يسعدنا انضمامك 🚀</h2><div>إلى عائلة أوردرنا أسرع!<br>والتوصيل مجاني على أول طلب</div></div>
+<div class="dots">● ○ ○ ○ ○</div>
+</div>
+<div class="cats" id="cats"></div>
+<div class="filters">
+<div class="chip">🏷️ العروض</div><div class="chip">⭐ الأعلى تقييماً</div>
+<div class="chip">⚡ توصيل سريع</div><div class="chip">🛵 توصيل مجاني</div>
+</div>
+<div class="section"><h3>العروض</h3><span>عرض الكل ‹</span></div>
+<div class="row" id="offers"></div>
+<div class="section"><h3>شائع الآن</h3><span>عرض الكل ‹</span></div>
+<div class="row" id="popular"></div>
+<div class="section"><h3>جميع المطاعم والمتاجر</h3></div>
+<div id="list"></div>
 </div>
 
-<div class="wrap hidden" id="restaurant">
-  <button class="back" onclick="goHome()">→ رجوع</button>
-  <h2>أبو تمام</h2>
-  <p>التوصيل 100 ل.س | الدوام 11 صباحاً - 2 ليلاً</p>
-  <input id="search" placeholder="دوّر على أكلة..." oninput="renderMenu()">
-  <div class="chips" id="chips"></div>
-  <div id="menu"></div>
-  <div style="height:90px"></div>
+<div id="store">
+<div class="cover"><img id="coverImg">
+<button class="back" onclick="goHome()">←</button><button class="fav">♡</button></div>
+<div class="box">
+<div class="storeHead">
+<img class="logo" id="storeLogo">
+<div class="storeName" id="storeName"></div>
+<div class="rating" id="storeRating"></div>
+</div>
+<div class="meta" id="storeMeta" style="margin-top:10px;font-size:16px"></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div class="section"><h3 id="menuTitle">الأكثر مبيعاً</h3></div>
+<div id="menu"></div>
 </div>
 
-<button id="cartBtn" onclick="openCart()"></button>
+<div id="cart" onclick="openCart()"><span id="cartText"></span><span>شوف السلة 🧺</span></div>
 
 <div class="modal" id="cartModal">
-  <div class="box">
-    <button class="close" onclick="closeCart()">×</button>
-    <h2>سلة الطلب</h2>
-    <div id="cartItems"></div>
-    <div class="row"><span>المجموع</span><b id="subTotal"></b></div>
-    <div class="row"><span>أجرة التوصيل</span><b>100 ل.س</b></div>
-    <div class="row total"><span>الإجمالي</span><span id="grandTotal"></span></div>
+<div class="sheet">
+<button class="closeBtn" onclick="closeCart()">×</button>
+<h2>سلة الطلب</h2>
+<div id="cartItems"></div>
+<div class="line"><span>المجموع</span><b id="subTotal"></b></div>
+<div class="line"><span>أجرة التوصيل</span><b>100 ل.س</b></div>
+<div class="line" style="font-size:19px"><b>الإجمالي</b><b id="grandTotal"></b></div>
+<input id="custName" placeholder="اسمك">
+<input id="custPhone" placeholder="رقم جوالك" type="tel">
+<textarea id="custAddress" placeholder="عنوان التوصيل بالتفصيل"></textarea>
+<textarea id="custNotes" placeholder="ملاحظات على الطلب، اختياري"></textarea>
+<button class="orderBtn" onclick="sendOrder()">تأكيد الطلب عبر واتساب</button>
+</div>
+</div>
 
-    <input id="custName" placeholder="اسمك">
-    <input id="custPhone" placeholder="رقم جوالك" type="tel">
-    <textarea id="custAddress" placeholder="عنوان التوصيل بالتفصيل"></textarea>
-    <textarea id="custNotes" placeholder="ملاحظات على الطلب، اختياري"></textarea>
-
-    <button class="order" onclick="sendOrder()">تأكيد الطلب عبر واتساب</button>
-  </div>
+<div class="bottom">
+<div><b>🏠<br>الرئيسية</b></div><div>♡<br>المفضلة</div>
+<div>🛍️<br>طلباتك</div><div>👤<br>حسابك</div>
 </div>
 
 <script>
-const WHATSAPP = "963996532728";
-const DELIVERY = 100;
+const U=id=>"https://images.unsplash.com/photo-"+id+"?w=900";
+const WHATSAPP="963996532728";
+const DELIVERY=100;
 
-const MENU = {
-  "عروض الشاورما": [
-    ["صندويشة شاورما",125],
-    ["4 صندويشات كبار مع سرفيس",500],
-    ["4 وجبات عربي",1000]
-  ],
-  "شاورما": [
-    ["صندويشة شاورما عادية",175],
-    ["صندويشة شاورما حشوة زيادة",200],
-    ["صندويشة شاورما دبل",250],
-    ["صندويشة شاورما إكسترا",300],
-    ["صندويشة شاورما مع جبنة",300],
-    ["خرطوشة شاورما",100]
-  ],
-  "وجبات شاورما": [
-    ["وجبة عربي",300],
-    ["وجبة عربي دبل",500],
-    ["وجبة توشكا",400],
-    ["وجبة شاورما بانيه",350],
-    ["كيلو شاورما",1400],
-    ["نصف كيلو شاورما",700],
-    ["وجبة خراطيش",300],
-    ["وجبة فرط",400]
-  ],
-  "صندويش غربي": [
-    ["كريسبي",250],["فاهيتا",300],["غواصة",300],
-    ["مكسيكانو",300],["سكالوب",300],["زنجر",300],
-    ["ناغيت",300],["سوبريم",300],["أمريكان",300]
-  ],
-  "وجبات غربي": [
-    ["وجبة كريسبي",350],
-    ["وجبة فاهيتا",450],
-    ["وجبة ماكسكانو",450],
-    ["وجبة بانيه",350]
-  ],
-  "قسم البطاطا": [
-    ["صندويشة بطاطا",130],
-    ["صحن بطاطا كبير",250],
-    ["صحن بطاطا صغير",100],
-    ["صحن بطاطا وسط",150],
-    ["صندويشة بطاطا سمون",130],
-    ["صندويشة بطاطا دبل خبز",150],
-    ["صندويشة بطاطا خبز سياحي",130]
-  ]
-};
-
-let currentCat = "الكل";
-let cart = {};
+const cats=[["برغر","1568901346375-23c9450c58cd"],["فروج","1532550907401-a500c9a57435"],["غربي","1571091718767-18b5b1457add"],["معجنات","1509440159596-0249088772ff"],["بيتزا","1513104890138-7c749659a591"],["حلويات","1551024506-0bccd828d307"],["قهوة","1509042239860-f550ce710b93"]];
+document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat"><img src="${U(c[1])}">${c[0]}</div>`).join("");
 
 function isOpen(){
-  const h = new Date().getHours();
-  return h >= 11 || h < 2;
+  const h=new Date().getHours();
+  return h>=11 || h<2;
 }
 
-function updateBadge(){
-  const b = document.getElementById("openBadge");
-  if(isOpen()){
-    b.textContent = "مفتوح حالياً";
-    b.className = "badge";
-  }else{
-    b.textContent = "مغلق حالياً";
-    b.className = "badge closed";
-  }
-}
+const restaurants=[
+{name:"أبو تمام - زملكا",img:"1529006557810-274b9b2fc783",rating:"4.90",time:"25-35 دقيقة",fee:"100 ل.س",discount:"عروض",active:true},
+{name:"القصور - زملكا",img:"1555396273-367ea4eb4db5",rating:"4.80",time:"قريباً",fee:"",discount:"قريباً",active:false},
+{name:"الشامي الأصيل - زملكا",img:"1540189549336-e6e99c629fe0",rating:"4.85",time:"قريباً",fee:"",discount:"قريباً",active:false}
+];
 
-function openRestaurant(){
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("restaurant").classList.remove("hidden");
-  renderChips();
+document.getElementById("offers").innerHTML=restaurants.map((r,i)=>
+`<div class="offer" onclick="openStore(${i})">
+<div class="offerPhoto"><img src="${U(r.img)}"><div class="discount">${r.discount}</div><div class="time">${r.time}</div></div>
+<div class="offerName">${r.name} ${r.rating} ⭐</div></div>`).join("");
+
+document.getElementById("popular").innerHTML=restaurants.map((r,i)=>
+`<div class="small" onclick="openStore(${i})">
+<div class="smallPhoto"><img src="${U(r.img)}"><div class="time">${r.time}</div></div>
+<div class="offerName">${r.name} ${r.rating} ⭐</div></div>`).join("");
+
+document.getElementById("list").innerHTML=restaurants.map((r,i)=>
+`<div class="card" onclick="openStore(${i})">
+<div class="photo"><img src="${U(r.img)}"><div class="heart">♡</div>
+${r.active?"":'<div class="soon">قريباً</div>'}
+<div class="time">${r.active?(isOpen()?"مفتوح":"مغلق")+" • "+r.time:r.time}</div></div>
+<div class="under"><img class="logo" src="${U(r.img)}">
+<div class="name" style="flex:1">${r.name}</div>
+<div class="name">${r.rating} ⭐ ${r.fee}</div></div></div>`).join("");
+
+const MENU={
+"عروض الشاورما":[["صندويشة شاورما",125],["4 صندويشات كبار مع سرفيس",500],["4 وجبات عربي",1000]],
+"شاورما":[["صندويشة شاورما عادية",175],["صندويشة شاورما حشوة زيادة",200],["صندويشة شاورما دبل",250],["صندويشة شاورما إكسترا",300],["صندويشة شاورما مع جبنة",300],["خرطوشة شاورما",100]],
+"وجبات شاورما":[["وجبة عربي",300],["وجبة عربي دبل",500],["وجبة توشكا",400],["وجبة شاورما بانيه",350],["كيلو شاورما",1400],["نصف كيلو شاورما",700],["وجبة خراطيش",300],["وجبة فرط",400]],
+"صندويش غربي":[["كريسبي",250],["فاهيتا",300],["غواصة",300],["مكسيكانو",300],["سكالوب",300],["زنجر",300],["ناغيت",300],["سوبريم",300],["أمريكان",300]],
+"وجبات غربي":[["وجبة كريسبي",350],["وجبة فاهيتا",450],["وجبة ماكسكانو",450],["وجبة بانيه",350]],
+"قسم البطاطا":[["صندويشة بطاطا",130],["صحن بطاطا كبير",250],["صحن بطاطا صغير",100],["صحن بطاطا وسط",150],["صندويشة بطاطا سمون",130],["صندويشة بطاطا دبل خبز",150],["صندويشة بطاطا خبز سياحي",130]]
+};
+
+const catImg={
+"عروض الشاورما":"1529006557810-274b9b2fc783",
+"شاورما":"1529006557810-274b9b2fc783",
+"وجبات شاورما":"1504674900247-0877df9cc836",
+"صندويش غربي":"1571091718767-18b5b1457add",
+"وجبات غربي":"1568901346375-23c9450c58cd",
+"قسم البطاطا":"1573080496219-bb080dd4f877"
+};
+
+let currentCat="الأكثر مبيعاً";
+let cart={};
+
+function openStore(i){
+  let r=restaurants[i];
+  if(!r.active){alert(r.name+" قريباً");return;}
+  document.getElementById("home").style.display="none";
+  document.getElementById("store").style.display="block";
+  document.getElementById("coverImg").src=U(r.img);
+  document.getElementById("storeLogo").src=U(r.img);
+  document.getElementById("storeName").innerText=r.name;
+  document.getElementById("storeRating").innerText=r.rating+" ⭐";
+  document.getElementById("storeMeta").innerText=
+    (isOpen()?"🟢 مفتوح حالياً":"🔴 مغلق حالياً")+
+    " • 🕐 11 صباحاً - 2 ليلاً • 🛵 التوصيل 100 ل.س";
+  renderTabs();
   renderMenu();
   window.scrollTo(0,0);
 }
 
 function goHome(){
-  document.getElementById("restaurant").classList.add("hidden");
-  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("store").style.display="none";
+  document.getElementById("home").style.display="block";
 }
 
-function renderChips(){
-  const cats = ["الكل", ...Object.keys(MENU)];
-  document.getElementById("chips").innerHTML = cats.map(c =>
-    `<button class="chip ${c===currentCat?'active':''}" onclick="setCat('${c}')">${c}</button>`
+function renderTabs(){
+  const tabs=["الأكثر مبيعاً",...Object.keys(MENU)];
+  document.getElementById("tabs").innerHTML=tabs.map(t=>
+    t===currentCat
+    ? `<b>${t}</b>`
+    : `<span onclick="setCat('${t}')">${t}</span>`
   ).join("");
 }
 
 function setCat(c){
-  currentCat = c;
-  renderChips();
+  currentCat=c;
+  renderTabs();
   renderMenu();
 }
 
-function key(cat,name,price){ return cat+"|"+name+"|"+price; }
-
 function renderMenu(){
-  const q = document.getElementById("search").value.trim();
-  let html = "";
+  document.getElementById("menuTitle").innerText=currentCat;
+  let list=[];
 
-  for(const cat in MENU){
-    if(currentCat !== "الكل" && currentCat !== cat) continue;
-
-    const items = MENU[cat].filter(i => i[0].includes(q));
-    if(!items.length) continue;
-
-    html += `<h3>${cat}</h3>`;
-
-    items.forEach(([name,price])=>{
-      const k = key(cat,name,price);
-      const qty = cart[k] ? cart[k].qty : 0;
-
-      html += `
-      <div class="item">
-        <div>
-          <b>${name}</b>
-          <div class="price">${price} ل.س</div>
-        </div>
-        ${qty===0
-          ? `<button class="add" onclick="changeQty('${k}','${name}',${price},1)">+</button>`
-          : `<div class="qty">
-               <button onclick="changeQty('${k}','${name}',${price},-1)">-</button>
-               <b>${qty}</b>
-               <button onclick="changeQty('${k}','${name}',${price},1)">+</button>
-             </div>`
-        }
-      </div>`;
-    });
+  if(currentCat==="الأكثر مبيعاً"){
+    list=[
+      ["شاورما","صندويشة شاورما عادية",175],
+      ["شاورما","صندويشة شاورما حشوة زيادة",200],
+      ["وجبات شاورما","وجبة عربي",300],
+      ["عروض الشاورما","4 وجبات عربي",1000],
+      ["صندويش غربي","كريسبي",250],
+      ["قسم البطاطا","صندويشة بطاطا",130]
+    ];
+  }else{
+    list=MENU[currentCat].map(x=>[currentCat,x[0],x[1]]);
   }
 
-  document.getElementById("menu").innerHTML =
-    html || "<p>ما لقينا هي الأكلة</p>";
+  document.getElementById("menu").innerHTML=list.map(([cat,name,price])=>{
+    const k=cat+"|"+name+"|"+price;
+    const qty=cart[k]?cart[k].qty:0;
+    return `<div class="item">
+      <div class="itemInfo">
+        <div class="itemName">${name}</div>
+        <div class="desc">${cat}</div>
+        <div class="price">${price} ل.س</div>
+      </div>
+      <div class="itemImg"><img src="${U(catImg[cat])}">
+      ${qty===0
+        ? `<button class="plus" onclick="changeQty('${k}','${name}',${price},1)">+</button>`
+        : `<div class="qty">
+             <button onclick="changeQty('${k}','${name}',${price},-1)">-</button>
+             <span>${qty}</span>
+             <button onclick="changeQty('${k}','${name}',${price},1)">+</button>
+           </div>`}
+      </div>
+    </div>`;
+  }).join("");
 }
 
 function changeQty(k,name,price,delta){
-  if(!cart[k]) cart[k] = {name,price,qty:0};
-  cart[k].qty += delta;
-  if(cart[k].qty <= 0) delete cart[k];
+  if(!cart[k])cart[k]={name,price,qty:0};
+  cart[k].qty+=delta;
+  if(cart[k].qty<=0)delete cart[k];
   renderMenu();
-  updateCartBtn();
+  updateCart();
 }
 
-function cartTotals(){
+function totals(){
   let count=0,total=0;
   Object.values(cart).forEach(i=>{
-    count += i.qty;
-    total += i.qty * i.price;
+    count+=i.qty;
+    total+=i.qty*i.price;
   });
-  return {count,total};
+  return{count,total};
 }
 
-function updateCartBtn(){
-  const {count,total} = cartTotals();
-  const btn = document.getElementById("cartBtn");
+function updateCart(){
+  const{count,total}=totals();
+  const c=document.getElementById("cart");
   if(count===0){
-    btn.style.display="none";
+    c.style.display="none";
   }else{
-    btn.style.display="block";
-    btn.textContent = `عرض السلة (${count}) - ${total + DELIVERY} ل.س`;
+    c.style.display="flex";
+    document.getElementById("cartText").innerText=
+      count+" غرض • "+(total+DELIVERY)+" ل.س مع التوصيل";
   }
 }
 
 function openCart(){
-  const {total} = cartTotals();
-  document.getElementById("cartItems").innerHTML =
-    Object.values(cart).map(i=>`
-      <div class="row">
-        <span>${i.name} × ${i.qty}</span>
-        <b>${i.qty*i.price} ل.س</b>
-      </div>`).join("");
-
-  document.getElementById("subTotal").textContent = total+" ل.س";
-  document.getElementById("grandTotal").textContent = (total+DELIVERY)+" ل.س";
+  const{total}=totals();
+  document.getElementById("cartItems").innerHTML=
+    Object.values(cart).map(i=>
+      `<div class="line"><span>${i.name} × ${i.qty}</span><b>${i.qty*i.price} ل.س</b></div>`
+    ).join("");
+  document.getElementById("subTotal").innerText=total+" ل.س";
+  document.getElementById("grandTotal").innerText=(total+DELIVERY)+" ل.س";
   document.getElementById("cartModal").style.display="block";
 }
 
@@ -276,39 +318,31 @@ function closeCart(){
 }
 
 function sendOrder(){
-  const name = document.getElementById("custName").value.trim();
-  const phone = document.getElementById("custPhone").value.trim();
-  const address = document.getElementById("custAddress").value.trim();
-  const notes = document.getElementById("custNotes").value.trim();
+  const name=document.getElementById("custName").value.trim();
+  const phone=document.getElementById("custPhone").value.trim();
+  const address=document.getElementById("custAddress").value.trim();
+  const notes=document.getElementById("custNotes").value.trim();
 
-  if(!name || !phone || !address){
+  if(!name||!phone||!address){
     alert("عبّي الاسم ورقم الجوال والعنوان");
     return;
   }
 
-  const {total} = cartTotals();
-  let msg = "طلب جديد من Deliverio SY\n";
-  msg += "المطعم: أبو تمام\n\n";
-
+  const{total}=totals();
+  let msg="طلب جديد من أوردرنا أسرع\nالمطعم: أبو تمام - زملكا\n\n";
   Object.values(cart).forEach(i=>{
-    msg += `- ${i.name} × ${i.qty} = ${i.qty*i.price} ل.س\n`;
+    msg+=`- ${i.name} × ${i.qty} = ${i.qty*i.price} ل.س\n`;
   });
+  msg+=`\nالمجموع: ${total} ل.س`;
+  msg+=`\nأجرة التوصيل: ${DELIVERY} ل.س`;
+  msg+=`\nالإجمالي: ${total+DELIVERY} ل.س`;
+  msg+=`\n\nالاسم: ${name}`;
+  msg+=`\nرقم الجوال: ${phone}`;
+  msg+=`\nالعنوان: ${address}`;
+  if(notes)msg+=`\nملاحظات: ${notes}`;
 
-  msg += `\nالمجموع: ${total} ل.س`;
-  msg += `\nأجرة التوصيل: ${DELIVERY} ل.س`;
-  msg += `\nالإجمالي: ${total+DELIVERY} ل.س`;
-  msg += `\n\nالاسم: ${name}`;
-  msg += `\nرقم الجوال: ${phone}`;
-  msg += `\nالعنوان: ${address}`;
-  if(notes) msg += `\nملاحظات: ${notes}`;
-
-  window.open(
-    "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),
-    "_blank"
-  );
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),"_blank");
 }
-
-updateBadge();
 </script>
 </body>
 </html>
