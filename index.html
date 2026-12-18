@@ -1,192 +1,69 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ديليفريو SY</title>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وصّلني</title>
 <style>
-*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:linear-gradient(135deg,#0f0c29,#302b63,#ff416c);min-height:100vh;color:#fff;padding:14px}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);border-radius:24px;padding:16px;margin:12px auto;max-width:620px}
-h1,h2{text-align:center}input,select,textarea{width:100%;padding:12px;margin:5px 0;border:0;border-radius:14px;font-size:16px}
-button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:16px;font-size:16px;font-weight:800;color:#fff;background:linear-gradient(90deg,#ff416c,#ff4b2b);cursor:pointer}
-.b2{background:linear-gradient(90deg,#00c6ff,#0072ff)}.b3{background:linear-gradient(90deg,#11998e,#38ef7d)}.b4{background:linear-gradient(90deg,#8e2de2,#ff6a00)}.del{background:#222}.fav{background:linear-gradient(90deg,#f7971e,#ffd200);color:#000}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cat{padding:22px 8px;font-size:19px;border-radius:20px}.item{background:rgba(0,0,0,.28);padding:13px;border-radius:17px;margin:9px 0}
-.badge{background:#38ef7d;color:#000;padding:2px 10px;border-radius:20px;font-weight:800}.off{background:#ffcc00}.hide{display:none}
-label{display:block;margin-top:8px;font-weight:700}
-</style></head><body>
-<h1>🚀 ديليفريو SY</h1>
-<div class="card">
-<input id="search" placeholder="🔍 ابحث عن متجر أو منتج..." oninput="render()">
-<div class="grid">
-<button class="b2" onclick="show('storeLogin')">🏪 دخول متجر</button>
-<button class="b4" onclick="show('adminLogin')">👑 لوحتي الأم</button>
-<button class="fav" onclick="showFavs()">⭐ المفضلة</button>
-<button class="b2" onclick="showHistory()">🧾 طلباتي وإعادة الطلب</button>
-</div><div id="contact"></div></div>
-<div id="home" class="card">
-<h2>الأقسام</h2><div class="cats" id="cats"></div>
-<button class="b4" onclick="freeDelivery()">🛵 مكتب التوصيل الحر<br><small>اطلب أي شي من أي مكان</small></button>
-<h2>🔥 العروض</h2><div id="offers"></div>
-<h2>المتاجر والمنتجات</h2><div id="stores"></div>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f5f5f5;padding-bottom:75px}
+.top{background:#fff;padding:14px}
+.loc{font-size:13px;color:#666}
+.loc b{color:#111;font-size:16px}
+.search{margin-top:12px;background:#f1f1f1;border-radius:12px;padding:13px;color:#777}
+.banner{margin:14px;background:#00a651;color:#fff;border-radius:18px;padding:22px}
+.banner h2{margin:0 0 6px}
+.cats{display:flex;gap:10px;overflow:auto;padding:0 14px}
+.cat{background:#fff;border-radius:14px;padding:14px;min-width:92px;text-align:center}
+h3{margin:20px 14px 10px}
+.row{display:flex;gap:12px;overflow:auto;padding:0 14px}
+.card{background:#fff;border-radius:16px;min-width:230px;overflow:hidden}
+.img{height:125px;background:#ddd;display:flex;align-items:center;justify-content:center;font-size:48px}
+.info{padding:12px}
+.name{font-weight:bold;font-size:17px}
+.meta{color:#666;font-size:13px;margin-top:5px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #ddd;text-align:center;font-size:12px}
+.active{color:#00a651;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="loc">التوصيل إلى<br><b>جرمانا 📍</b></div>
+<div class="search">🔍 ابحث عن مطعم أو أكلة</div>
 </div>
-<div id="extra" class="card hide"></div>
-<div id="orderBox" class="card hide"><h2>إتمام الطلب</h2>
-<div id="orderInfo"></div>
-<input id="cName" placeholder="اسمك"><input id="cPhone" placeholder="رقم هاتفك">
-<select id="savedAddr" onchange="useAddr()"><option value="">عنوان محفوظ...</option></select>
-<input id="cArea" placeholder="منطقتك: جرمانا، المزة...">
-<input id="cAddr" placeholder="العنوان بالتفصيل: حي، شارع، طابق، باب">
-<input id="cMark" placeholder="أقرب نقطة علام">
-<button class="b2" onclick="getLoc()">📍 حدد موقعي عالخريطة</button><div id="locTxt"></div>
-<div id="schedBox" class="hide"><label>وقت التوصيل المطلوب</label><input id="cTime" type="datetime-local"></div>
-<button class="b3" onclick="sendOrder()">تأكيد الطلب</button>
-<button class="del" onclick="show('home')">رجوع</button></div>
-<div id="adminLogin" class="card hide"><h2>👑 اللوحة الأم</h2>
-<input id="adminPass" type="password" placeholder="كلمة السر"><button onclick="loginAdmin()">دخول</button></div>
-<div id="admin" class="card hide"><h2>👑 لوحة التحكم الأم</h2>
-<h3>أرقامي</h3><input id="myPhone" placeholder="الهاتف"><input id="myWhats" placeholder="الواتساب 963...">
-<button class="b3" onclick="saveContact()">حفظ الأرقام</button>
-<input id="newAdminPass" placeholder="كلمة سر جديدة للوحة"><button class="b2" onclick="changePass()">تغيير كلمة السر</button>
-<h3>إعداداتي</h3>
-<label>نسبتي من أجرة التوصيل %</label><input id="delPct" type="number">
-<label>نسبة قيمة الطلب %</label><input id="ordPct" type="number">
-<label><input type="checkbox" id="ordPctOn" style="width:auto"> تفعيل نسبة قيمة الطلب</label>
-<label><input type="checkbox" id="schedOn" style="width:auto"> تفعيل الطلب المسبق</label>
-<label>كم طلب بياخد السائق بنفس الوقت</label><input id="driverMax" type="number">
-<button class="b3" onclick="saveSettings()">حفظ الإعدادات</button>
-<h3>🛵 تسعير التوصيل من منطقة لمنطقة</h3>
-<input id="rFrom" placeholder="من منطقة المتجر"><input id="rTo" placeholder="لمنطقة الزبون">
-<input id="rPrice" type="number" placeholder="الأجرة"><button class="b2" onclick="addRoute()">إضافة سعر الطريق</button>
-<div id="routes"></div>
-<h3>🔥 إضافة عرض</h3><input id="offerTxt" placeholder="نص العرض">
-<button class="b4" onclick="addOffer()">نشر العرض</button><div id="adminOffers"></div>
-<h3>🧑‍✈️ إضافة سائق</h3><input id="dName" placeholder="اسم السائق"><input id="dPhone" placeholder="هاتفه">
-<button class="b2" onclick="addDriver()">إضافة سائق</button><div id="drivers"></div>
-<h3>➕ إضافة مطعم / متجر</h3>
-<input id="sName" placeholder="اسم المتجر">
-<select id="sType"><option>مطاعم</option><option>سوبر ماركت</option><option>خضرة وفواكه</option><option>لحوم ودجاج</option><option>حلويات ومخابز</option><option>صيدليات</option><option>أخرى</option></select>
-<input id="sArea" placeholder="منطقة المتجر"><input id="sPhone" placeholder="هاتف المتجر">
-<input id="sWhats" placeholder="واتساب المتجر 963..."><input id="sPass" placeholder="كلمة سر لوحة المتجر">
-<select id="sMonths"><option value="1">اشتراك شهر</option><option value="3">3 شهور</option><option value="6">6 شهور</option><option value="12" selected>سنة</option></select>
-<input id="sAmount" type="number" placeholder="المبلغ المدفوع">
-<button onclick="addStore()">إضافة وتوليد شيفرة الاشتراك</button>
-<h3>كل المتاجر</h3><div id="adminStores"></div>
-<h3>كل الطلبات</h3><div id="adminOrders"></div>
+
+<div class="banner">
+<h2>توصيل مجاني 🎉</h2>
+<div>على أول طلب إلك</div>
 </div>
-<div id="storeLogin" class="card hide"><h2>🏪 دخول المتجر</h2>
-<input id="loginCode" placeholder="شيفرة الاشتراك DLV-XXXX">
-<input id="loginStorePass" type="password" placeholder="كلمة سر المتجر">
-<button class="b2" onclick="loginStore()">دخول</button></div>
-<div id="storePanel" class="card hide"><h2 id="panelTitle"></h2><div id="panelInfo"></div>
-<h3>➕ إضافة سلعة</h3><input id="pName" placeholder="اسم السلعة">
-<input id="pPrice" type="number" placeholder="السعر"><textarea id="pDesc" placeholder="الوصف"></textarea>
-<button class="b3" onclick="addProduct()">إضافة السلعة</button>
-<h3>سلع متجري</h3><div id="myProducts"></div>
-<h3>طلبات متجري</h3><div id="storeOrders"></div></div>
-<script>
- firebase.initializeApp({apiKey:"AIzaSyA16IA7CAcCf5WCUpNzLEYKzdpGn8Mrg5M",authDomain:"deliverio-sy.firebaseapp.com",databaseURL:"https://deliverio-sy-default-rtdb.firebaseio.com",projectId:"deliverio-sy",storageBucket:"deliverio-sy.firebasestorage.app",messagingSenderId:"609965783012",appId:"1:609965783012:web:8ce70d8b59b5f822f7f9f1"});
- const db=firebase.database();
- let DATA={settings:{},stores:{},routes:{},offers:{},drivers:{},orders:{}},currentStore=null,cat='',pending=null,loc='';
- const CATS=['مطاعم','سوبر ماركت','خضرة وفواكه','لحوم ودجاج','حلويات ومخابز','صيدليات'];
- const $=id=>document.getElementById(id), esc=s=>(s||'').toString().replace(/</g,'&lt;');
- function show(id){['home','extra','orderBox','adminLogin','admin','storeLogin','storePanel'].forEach(x=>$(x).classList.add('hide'));$(id).classList.remove('hide');scrollTo(0,0)}
- db.ref('deliverio').on('value',s=>{DATA=s.val()||{};['settings','stores','routes','offers','drivers','orders'].forEach(k=>DATA[k]=DATA[k]||{});render()});
- function fee(from,to){let r=Object.values(DATA.routes).find(x=>x.from==from&&x.to==to);return r?+r.price:null}
- function render(){
-  let st=DATA.settings;
-  $('contact').innerHTML=(st.phone?`<button class="b2" onclick="location.href='tel:${st.phone}'">📞 ${esc(st.phone)}</button>`:'')+(st.whats?`<button class="b3" onclick="open('https://wa.me/${st.whats}')">💬 واتساب الإدارة</button>`:'');
-  $('cats').innerHTML=CATS.map(c=>`<button class="cat ${cat==c?'b3':'b2'}" onclick="cat=cat=='${c}'?'':'${c}';render()">${c}</button>`).join('');
-  $('offers').innerHTML=Object.values(DATA.offers).map(o=>`<div class="item">🔥 ${esc(o.txt)}</div>`).join('')||'لا عروض حالياً';
-  let q=$('search').value.trim();$('stores').innerHTML='';$('adminStores').innerHTML='';
-  Object.entries(DATA.stores).forEach(([id,s])=>{
-   let active=s.expiry>Date.now(),prods=Object.entries(s.products||{});
-   let match=!q||s.name.includes(q)||prods.some(([_,p])=>p.name.includes(q));
-   if(active&&(!cat||s.type==cat)&&match){
-    let list=prods.filter(([_,p])=>!q||p.name.includes(q)||s.name.includes(q)).map(([pid,p])=>`<div class="item"><b>${esc(p.name)}</b> - ${esc(p.price)} ل.س<br>${esc(p.desc)}<div class="grid"><button class="b3" onclick="order('${id}','${pid}')">اطلب</button><button class="fav" onclick="toggleFav('${id}','${pid}')">⭐ مفضلة</button></div></div>`).join('');
-    $('stores').innerHTML+=`<div class="item"><h3>${esc(s.name)}</h3><span class="badge">${esc(s.type)}</span> 📍${esc(s.area||'')}<p>📞 ${esc(s.phone)}</p>${list||'لا سلع'}</div>`;
-   }
-   $('adminStores').innerHTML+=`<div class="item"><b>${esc(s.name)}</b> <span class="badge ${active?'':'off'}">${active?'مشترك':'منتهي'}</span><br>الشيفرة: <b>${esc(s.code)}</b> | ينتهي: ${new Date(s.expiry).toLocaleDateString('ar')} | دفع: ${esc(s.amount||0)}<button class="b2" onclick="renew('${id}')">تجديد سنة</button><button class="del" onclick="if(confirm('حذف؟'))db.ref('deliverio/stores/${id}').remove()">حذف</button></div>`;
-  });
-  $('myPhone').value=st.phone||'';$('myWhats').value=st.whats||'';
-  $('delPct').value=st.delPct||0;$('ordPct').value=st.ordPct||0;$('ordPctOn').checked=!!st.ordPctOn;
-  $('schedOn').checked=!!st.schedOn;$('driverMax').value=st.driverMax||1;
-  $('routes').innerHTML=Object.entries(DATA.routes).map(([id,r])=>`<div class="item">${esc(r.from)} ← ${esc(r.to)} : ${r.price} ل.س<button class="del" onclick="db.ref('deliverio/routes/${id}').remove()">حذف</button></div>`).join('');
-  $('adminOffers').innerHTML=Object.entries(DATA.offers).map(([id,o])=>`<div class="item">${esc(o.txt)}<button class="del" onclick="db.ref('deliverio/offers/${id}').remove()">حذف</button></div>`).join('');
-  $('drivers').innerHTML=Object.entries(DATA.drivers).map(([id,d])=>`<div class="item">🛵 ${esc(d.name)} - ${esc(d.phone)}<button class="del" onclick="db.ref('deliverio/drivers/${id}').remove()">حذف</button></div>`).join('');
-  $('adminOrders').innerHTML=Object.entries(DATA.orders).reverse().map(([id,o])=>`<div class="item"><b>${esc(o.product)}</b> من ${esc(o.store)}<br>${esc(o.name)} ${esc(o.phone)}<br>${esc(o.area)} - ${esc(o.addr)} - ${esc(o.mark)}<br>المنتج ${o.price} + توصيل ${o.fee} = <b>${+o.price+ +o.fee}</b><br>نسبتي من التوصيل: ${o.myCut}<button class="del" onclick="if(confirm('حذف الطلب؟'))db.ref('deliverio/orders/${id}').remove()">حذف / إلغاء</button></div>`).join('')||'لا طلبات';
-  if(currentStore&&DATA.stores[currentStore])renderPanel();
-  loadAddrs();
- }
- function loginAdmin(){if($('adminPass').value==(DATA.settings.adminPass||'123456'))show('admin');else alert('كلمة السر غلط')}
- function saveContact(){db.ref('deliverio/settings').update({phone:$('myPhone').value,whats:$('myWhats').value});alert('انحفظت')}
- function changePass(){if($('newAdminPass').value.length<4)return alert('قصيرة');db.ref('deliverio/settings/adminPass').set($('newAdminPass').value);alert('تغيرت')}
- function saveSettings(){db.ref('deliverio/settings').update({delPct:+$('delPct').value,ordPct:+$('ordPct').value,ordPctOn:$('ordPctOn').checked,schedOn:$('schedOn').checked,driverMax:+$('driverMax').value||1});alert('انحفظت الإعدادات')}
- function addRoute(){db.ref('deliverio/routes').push({from:$('rFrom').value.trim(),to:$('rTo').value.trim(),price:+$('rPrice').value})}
- function addOffer(){if($('offerTxt').value)db.ref('deliverio/offers').push({txt:$('offerTxt').value})}
- function addDriver(){db.ref('deliverio/drivers').push({name:$('dName').value,phone:$('dPhone').value})}
- function addStore(){
-  if(!$('sName').value||!$('sPass').value)return alert('حط اسم المتجر وكلمة سره');
-  let code='DLV-'+Math.random().toString(36).slice(2,6).toUpperCase();
-  db.ref('deliverio/stores').push({name:$('sName').value,type:$('sType').value,area:$('sArea').value.trim(),phone:$('sPhone').value,whats:$('sWhats').value,pass:$('sPass').value,code,amount:$('sAmount').value,expiry:Date.now()+ +$('sMonths').value*30*864e5});
-  alert('انضاف المتجر\nشيفرة الاشتراك: '+code);
- }
- function renew(id){db.ref('deliverio/stores/'+id+'/expiry').set(Date.now()+365*864e5);alert('تجدد سنة')}
- function loginStore(){
-  let f=Object.entries(DATA.stores).find(([_,s])=>s.code==$('loginCode').value.trim().toUpperCase()&&s.pass==$('loginStorePass').value);
-  if(!f)return alert('الشيفرة أو كلمة السر غلط');
-  if(f[1].expiry<Date.now())return alert('انتهى الاشتراك، تواصل مع الإدارة');
-  currentStore=f[0];renderPanel();show('storePanel');
- }
- function renderPanel(){
-  let s=DATA.stores[currentStore];
-  $('panelTitle').textContent='🏪 '+s.name;
-  $('panelInfo').innerHTML=`الشيفرة: <b>${s.code}</b><br>الاشتراك لين: ${new Date(s.expiry).toLocaleDateString('ar')}`;
-  $('myProducts').innerHTML=Object.entries(s.products||{}).map(([pid,p])=>`<div class="item"><b>${esc(p.name)}</b> - ${esc(p.price)} ل.س<br>${esc(p.desc)}<button class="del" onclick="db.ref('deliverio/stores/${currentStore}/products/${pid}').remove()">حذف</button></div>`).join('')||'لا سلع بعد';
-  $('storeOrders').innerHTML=Object.values(DATA.orders).filter(o=>o.storeId==currentStore).reverse().map(o=>`<div class="item"><b>${esc(o.product)}</b><br>${esc(o.name)} ${esc(o.phone)}<br>${esc(o.area)} - ${esc(o.addr)}</div>`).join('')||'لا طلبات';
- }
- function addProduct(){if(!$('pName').value)return alert('حط اسم السلعة');
-  db.ref('deliverio/stores/'+currentStore+'/products').push({name:$('pName').value,price:+$('pPrice').value||0,desc:$('pDesc').value});
-  $('pName').value=$('pPrice').value=$('pDesc').value='';}
- function order(sid,pid){let s=DATA.stores[sid],p=s.products[pid];
-  pending={storeId:sid,store:s.name,storeArea:s.area||'',product:p.name,price:+p.price||0,whats:s.whats};
-  $('orderInfo').innerHTML=`<div class="item"><b>${esc(p.name)}</b> من ${esc(s.name)}<br>السعر: ${p.price} ل.س<br>أجرة التوصيل عالزبون حسب منطقتو، ولو الطلب 100 ليرة بينقبل</div>`;
-  $('schedBox').classList.toggle('hide',!DATA.settings.schedOn);show('orderBox');}
- function freeDelivery(){let t=prompt('شو بدك نجيبلك ومن وين؟');if(!t)return;
-  pending={storeId:'free',store:'مكتب التوصيل الحر',storeArea:prompt('من أي منطقة نجيبو؟')||'',product:t,price:0,whats:DATA.settings.whats};
-  $('orderInfo').innerHTML=`<div class="item">🛵 ${esc(t)}</div>`;
-  $('schedBox').classList.toggle('hide',!DATA.settings.schedOn);show('orderBox');}
- function getLoc(){navigator.geolocation.getCurrentPosition(p=>{loc=`https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;$('locTxt').textContent='📍 انحدد موقعك'},()=>alert('ما قدرنا نحدد الموقع'))}
- function loadAddrs(){let a=JSON.parse(localStorage.addrs||'[]');
-  $('savedAddr').innerHTML='<option value="">عنوان محفوظ...</option>'+a.map((x,i)=>`<option value="${i}">${esc(x.label)} - ${esc(x.area)}</option>`).join('')}
- function useAddr(){let a=JSON.parse(localStorage.addrs||'[]')[$('savedAddr').value];if(!a)return;
-  $('cArea').value=a.area;$('cAddr').value=a.addr;$('cMark').value=a.mark;loc=a.loc||''}
- function sendOrder(){
-  if(!pending||!$('cName').value||!$('cPhone').value||!$('cArea').value)return alert('عبّي الاسم والهاتف والمنطقة');
-  let f=fee(pending.storeArea,$('cArea').value.trim());
-  if(f===null)return alert('لسا ما تسعّر التوصيل من '+pending.storeArea+' لـ '+$('cArea').value+'، تواصل مع الإدارة');
-  let st=DATA.settings,myCut=Math.round(f*(st.delPct||0)/100)+(st.ordPctOn?Math.round(pending.price*(st.ordPct||0)/100):0);
-  let o={...pending,name:$('cName').value,phone:$('cPhone').value,area:$('cArea').value.trim(),addr:$('cAddr').value,mark:$('cMark').value,loc,fee:f,myCut,time:$('cTime').value||'فوري',at:Date.now()};
-  db.ref('deliverio/orders').push(o);
-  let h=JSON.parse(localStorage.history||'[]');h.unshift(o);localStorage.history=JSON.stringify(h);
-  let a=JSON.parse(localStorage.addrs||'[]');
-  if(!a.some(x=>x.addr==o.addr&&x.area==o.area)){a.push({label:prompt('سمّي هالعنوان: بيت، شغل...')||'عنواني',area:o.area,addr:o.addr,mark:o.mark,loc});localStorage.addrs=JSON.stringify(a)}
-  alert('وصل طلبك ✅\nالمنتج: '+o.price+'\nالتوصيل: '+f+'\nالمجموع: '+(o.price+f));
-  if(pending.whats)open('https://wa.me/'+pending.whats+'?text='+encodeURIComponent(`طلب جديد: ${o.product}\n${o.name} ${o.phone}\n${o.area} - ${o.addr} - ${o.mark}\n${loc}`));
-  show('home');
- }
- function toggleFav(sid,pid){let f=JSON.parse(localStorage.favs||'[]'),k=sid+'/'+pid;
-  f=f.includes(k)?f.filter(x=>x!=k):[...f,k];localStorage.favs=JSON.stringify(f);alert('انحفظت بالمفضلة ⭐')}
- function showFavs(){let f=JSON.parse(localStorage.favs||'[]');
-  $('extra').innerHTML='<h2>⭐ المفضلة</h2>'+(f.map(k=>{let[sid,pid]=k.split('/'),s=DATA.stores[sid],p=s&&s.products&&s.products[pid];
-  return p?`<div class="item"><b>${esc(p.name)}</b> - ${p.price} ل.س من ${esc(s.name)}<button class="b3" onclick="order('${sid}','${pid}')">اطلب</button></div>`:''}).join('')||'لا مفضلة بعد');
-  show('extra')}
- function showHistory(){let h=JSON.parse(localStorage.history||'[]');
-  $('extra').innerHTML='<h2>🧾 طلباتي</h2>'+(h.map((o,i)=>`<div class="item"><b>${esc(o.product)}</b> من ${esc(o.store)}<br>${new Date(o.at).toLocaleString('ar')} | المجموع ${+o.price+ +o.fee}<button class="b3" onclick="reorder(${i})">🔁 إعادة الطلب</button></div>`).join('')||'لا طلبات بعد');
-  show('extra')}
- function reorder(i){let o=JSON.parse(localStorage.history||'[]')[i];
-  pending={storeId:o.storeId,store:o.store,storeArea:o.storeArea,product:o.product,price:o.price,whats:o.whats};
-  $('cName').value=o.name;$('cPhone').value=o.phone;$('cArea').value=o.area;$('cAddr').value=o.addr;$('cMark').value=o.mark;loc=o.loc||'';
-  $('orderInfo').innerHTML=`<div class="item">🔁 <b>${esc(o.product)}</b> من ${esc(o.store)} - ${o.price} ل.س</div>`;
-  $('schedBox').classList.toggle('hide',!DATA.settings.schedOn);show('orderBox')}
-</script></body></html>
+
+<div class="cats">
+<div class="cat">🍔<br>برغر</div>
+<div class="cat">🍕<br>بيتزا</div>
+<div class="cat">🌯<br>شاورما</div>
+<div class="cat">🍗<br>فروج</div>
+<div class="cat">🍰<br>حلويات</div>
+<div class="cat">☕<br>قهوة</div>
+</div>
+
+<h3>أعلى تقييماً ⭐</h3>
+<div class="row">
+<div class="card"><div class="img">🍔</div><div class="info"><div class="name">مطعم البرغر</div><div class="meta">⭐ 4.8 • 25 دقيقة • توصيل 5,000</div></div></div>
+<div class="card"><div class="img">🌯</div><div class="info"><div class="name">شاورما الشام</div><div class="meta">⭐ 4.7 • 20 دقيقة • توصيل مجاني</div></div></div>
+<div class="card"><div class="img">🍕</div><div class="info"><div class="name">بيتزا روما</div><div class="meta">⭐ 4.6 • 30 دقيقة • توصيل 7,000</div></div></div>
+</div>
+
+<h3>عروض اليوم 🔥</h3>
+<div class="row">
+<div class="card"><div class="img">🍗</div><div class="info"><div class="name">فروج عالفحم</div><div class="meta">خصم 20% اليوم</div></div></div>
+<div class="card"><div class="img">🍰</div><div class="info"><div class="name">حلويات النور</div><div class="meta">اشتري واحد وخود التاني</div></div></div>
+</div>
+
+<div class="bottom">
+<div class="active">🏠<br>الرئيسية</div>
+<div>❤️<br>المفضلة</div>
+<div>🧾<br>طلباتك</div>
+<div>👤<br>حسابك</div>
+</div>
+</body>
+</html>
