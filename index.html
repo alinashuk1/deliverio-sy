@@ -9,7 +9,7 @@
 body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 .top{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
 .loc{font-size:17px;font-weight:bold}
-.more{border:1px solid #ddd;border-radius:25px;padding:8px 16px}
+.more{border:1px solid #ddd;border-radius:25px;padding:8px 16px;cursor:pointer}
 .search{margin:8px 16px;background:#f3f3f3;border-radius:14px;padding:15px;color:#888;display:flex;justify-content:space-between}
 .banner{margin-top:12px;height:175px;position:relative;overflow:hidden}
 .banner img{width:100%;height:100%;object-fit:cover}
@@ -64,7 +64,7 @@ body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 .itemImg img{width:100%;height:100%;object-fit:cover}
 .plus{position:absolute;bottom:8px;left:8px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:26px;box-shadow:0 2px 8px #0003}
 #cart{position:fixed;bottom:72px;left:16px;right:16px;background:#e64a19;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6;font-weight:bold;cursor:pointer}
-#sheet{display:none;position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding:16px 16px 110px}
+#sheet,#settings{display:none;position:fixed;inset:0;background:#fff;z-index:20;overflow:auto;padding:16px 16px 110px}
 .sheetHead{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:bold;margin-bottom:8px}
 .close{border:0;background:#f3f3f3;border-radius:50%;width:42px;height:42px;font-size:20px}
 .crow{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #eee}
@@ -73,15 +73,16 @@ body{margin:0;background:#fff;padding-bottom:85px;color:#111}
 .qty button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:20px}
 .totalRow{display:flex;justify-content:space-between;padding:10px 0;font-size:17px}
 .grand{font-size:21px;font-weight:bold;border-top:1px solid #eee;margin-top:6px;padding-top:16px}
-input,textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:14px;margin-top:12px;font-size:16px;font-family:Arial}
-#confirm{position:fixed;bottom:16px;left:16px;right:16px;background:#e64a19;color:#fff;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:bold;z-index:21}
+label{display:block;margin-top:18px;font-weight:bold}
+input,textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:14px;margin-top:8px;font-size:16px;font-family:Arial}
+.bigBtn{position:fixed;bottom:16px;left:16px;right:16px;background:#e64a19;color:#fff;border:0;border-radius:16px;padding:17px;font-size:18px;font-weight:bold;z-index:21}
 .empty{text-align:center;color:#888;padding:60px 0;font-size:18px}
 </style>
 </head>
 <body>
 
 <div id="home">
-<div class="top"><div class="loc">📍 جرمانا، ريف دمشق</div><div class="more">🚗 المزيد</div></div>
+<div class="top"><div class="loc">📍 جرمانا، ريف دمشق</div><div class="more" onclick="openSettings()">⚙️ الإعدادات</div></div>
 <div class="search"><span>🔍 ابحث عن المطاعم والمتاجر</span><span>🎚️</span></div>
 <div class="banner">
 <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000">
@@ -129,7 +130,17 @@ input,textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:14px;
 <input id="caddress" placeholder="العنوان بالتفصيل">
 <textarea id="cnote" placeholder="ملاحظة (اختياري)"></textarea>
 </div>
-<button id="confirm" onclick="checkout()">أكد الطلب عبر واتساب</button>
+<button class="bigBtn" id="confirm" onclick="checkout()">أكد الطلب عبر واتساب</button>
+</div>
+
+<div id="settings">
+<div class="sheetHead"><button class="close" onclick="closeSettings()">→</button>الإعدادات ⚙️</div>
+<label>رقم واتساب استلام الطلبات</label>
+<input id="waInput" type="tel" placeholder="مثال: 0996532728">
+<div class="meta">حط الرقم متل ما هو، نحنا منضيف 963 لحالنا</div>
+<label>أجرة التوصيل (ل.س)</label>
+<input id="deliveryInput" type="number" placeholder="10000">
+<button class="bigBtn" onclick="saveSettings()">حفظ الإعدادات</button>
 </div>
 
 <div class="bottom">
@@ -174,7 +185,30 @@ const items=[
 ["بطاطا مقلية",15000,"1573080496219-bb080dd4f877","بطاطا ذهبية - بهارات خاصة"],
 ["سلطة فواكه",20000,"1551024506-0bccd828d307","قطع فواكه موسمية - قشطة - عسل"]
 ];
-let cart={},currentStore="",delivery=10000;
+let cart={},currentStore="";
+let waNumber=localStorage.getItem("waNumber")||"";
+let delivery=+localStorage.getItem("delivery")||10000;
+
+function openSettings(){
+waInput.value=waNumber;deliveryInput.value=delivery;
+settings.style.display="block";
+}
+function closeSettings(){settings.style.display="none"}
+function cleanNumber(n){
+n=n.replace(/\D/g,"");
+if(n.startsWith("00963"))n=n.slice(2);
+else if(n.startsWith("0"))n="963"+n.slice(1);
+else if(!n.startsWith("963"))n="963"+n;
+return n;
+}
+function saveSettings(){
+if(!waInput.value.trim()){alert("حط رقم الواتساب");return}
+waNumber=cleanNumber(waInput.value);
+delivery=+deliveryInput.value||0;
+localStorage.setItem("waNumber",waNumber);
+localStorage.setItem("delivery",delivery);
+closeSettings();alert("انحفظت الإعدادات ✅");
+}
 function openStore(i){
 let r=restaurants[i];currentStore=r[0];
 document.getElementById("home").style.display="none";
@@ -208,8 +242,8 @@ let[count,total]=totals(),c=document.getElementById("cart");
 c.style.display=count?"flex":"none";
 document.getElementById("cartText").innerText=count+" غرض • "+total.toLocaleString()+" ل.س";
 }
-function openCart(){renderCart();document.getElementById("sheet").style.display="block"}
-function closeCart(){document.getElementById("sheet").style.display="none"}
+function openCart(){renderCart();sheet.style.display="block"}
+function closeCart(){sheet.style.display="none"}
 function changeQty(i,d){
 cart[i]+=d;if(cart[i]<=0)delete cart[i];
 updateBar();renderCart();
@@ -231,6 +265,7 @@ document.getElementById("form").style.display=count?"block":"none";
 document.getElementById("confirm").style.display=count?"block":"none";
 }
 function checkout(){
+if(!waNumber){alert("لسا ما حطيت رقم الواتساب بالإعدادات");closeCart();openSettings();return}
 let name=cname.value.trim(),phone=cphone.value.trim(),address=caddress.value.trim();
 if(!name||!phone||!address){alert("عبي الاسم والرقم والعنوان");return}
 let[count,total]=totals();
@@ -239,7 +274,7 @@ let msg="طلب جديد من أوردرنا أسرع\nالمطعم: "+currentSt
 "\n\nالمجموع: "+total.toLocaleString()+" ل.س\nالتوصيل: "+delivery.toLocaleString()+
 " ل.س\nالمجموع الكلي: "+(total+delivery).toLocaleString()+" ل.س\n\nالاسم: "+name+
 "\nالرقم: "+phone+"\nالعنوان: "+address+"\nملاحظة: "+cnote.value;
-window.open("https://wa.me/963900000000?text="+encodeURIComponent(msg));
+window.open("https://wa.me/"+waNumber+"?text="+encodeURIComponent(msg));
 }
 </script>
 </body>
