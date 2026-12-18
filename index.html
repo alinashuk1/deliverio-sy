@@ -7,42 +7,52 @@
 <style>
 *{box-sizing:border-box;font-family:Arial}
 body{margin:0;background:#fff;padding-bottom:85px;color:#111}
-.top{padding:14px 16px 6px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:23px;font-weight:bold;color:#e64a19}
-.loc{font-size:13px;color:#555}.loc b{color:#111;font-size:16px}
-.search{margin:10px 16px;background:#f3f3f3;border-radius:14px;padding:14px;color:#888}
-.cats{display:flex;gap:16px;overflow:auto;padding:16px}
-.cat{text-align:center;min-width:74px;font-size:14px}
-.cat img{width:70px;height:70px;border-radius:50%;object-fit:cover;display:block;margin-bottom:6px}
-.cat.on{color:#1565c0;font-weight:bold}
-.cat.on img{outline:2.5px solid #1565c0;outline-offset:3px}
-.filters{display:flex;gap:8px;overflow:auto;padding:0 16px 12px}
-.chip{border:1px solid #ddd;border-radius:22px;padding:9px 15px;white-space:nowrap;font-size:14px}
-.count{padding:4px 16px 14px;font-size:19px;font-weight:bold;line-height:1.5}
+.top{padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+.loc{font-size:17px;font-weight:bold}
+.more{border:1px solid #ddd;border-radius:25px;padding:8px 16px;font-size:15px}
+.search{margin:8px 16px;background:#f3f3f3;border-radius:14px;padding:15px;color:#888;display:flex;justify-content:space-between}
+.banner{margin-top:12px;height:175px;position:relative;overflow:hidden}
+.banner img{width:100%;height:100%;object-fit:cover}
+.bannerText{position:absolute;inset:0;background:linear-gradient(to left,#0009,transparent);color:#fff;padding:22px}
+.bannerText h2{margin:0 0 6px;font-size:24px}
+.dots{position:absolute;bottom:10px;right:0;left:0;text-align:center;color:#fff;letter-spacing:4px;font-size:10px}
+.cats{display:flex;gap:16px;overflow:auto;padding:18px 16px 10px}
+.cat{text-align:center;min-width:74px;font-size:15px}
+.cat img{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin-bottom:7px;border:2px solid #e3f2fd}
+.filters{display:flex;gap:8px;overflow:auto;padding:8px 16px 14px}
+.chip{border:1px solid #ddd;border-radius:22px;padding:10px 16px;white-space:nowrap;font-size:15px;background:#fff}
+.section{display:flex;justify-content:space-between;align-items:center;padding:6px 16px 12px}
+.section h3{margin:0;font-size:21px}
+.section span{color:#1565c0;font-size:16px}
+.offers{display:flex;gap:14px;overflow:auto;padding:0 16px 6px}
+.offer{min-width:250px;cursor:pointer}
+.offerPhoto{height:145px;border-radius:14px;overflow:hidden;position:relative}
+.offerPhoto img{width:100%;height:100%;object-fit:cover}
+.discount{position:absolute;top:0;left:0;background:#e53935;color:#fff;padding:7px 12px;font-weight:bold;border-radius:0 0 12px 0}
+.offerName{font-weight:bold;font-size:17px;margin-top:9px}
 .card{margin:0 16px 24px;cursor:pointer}
 .photo{height:205px;border-radius:16px;overflow:hidden;position:relative}
 .photo img{width:100%;height:100%;object-fit:cover}
 .heart{position:absolute;top:12px;left:12px;background:#0005;color:#fff;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
 .time{position:absolute;bottom:0;right:0;background:#000a;color:#fff;border-radius:12px 0 0 0;padding:9px 14px;font-size:17px}
 .under{display:flex;gap:10px;margin-top:10px;align-items:center}
-.logo{width:50px;height:50px;border-radius:50%;object-fit:cover;flex-shrink:0}
+.logo{width:50px;height:50px;border-radius:50%;object-fit:cover}
 .name{font-weight:bold;font-size:18px}
 .meta{color:#777;font-size:14px;margin-top:3px}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;text-align:center;font-size:12px;z-index:5}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee;text-align:center;font-size:13px;color:#999;z-index:5}
+.bottom b{color:#111}
 #store{display:none}
 .cover{height:260px;position:relative}
 .cover img{width:100%;height:100%;object-fit:cover}
 .back{position:absolute;top:14px;right:14px;background:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:20px;z-index:2}
-.box{padding:16px}
-.storeName{font-size:24px;font-weight:bold}
-h3{margin:10px 16px 14px;font-size:20px}
+.box{padding:16px}.storeName{font-size:24px;font-weight:bold}
 .food{margin:0 16px 24px}
 .foodPhoto{height:210px;border-radius:16px;overflow:hidden;position:relative}
 .foodPhoto img{width:100%;height:100%;object-fit:cover}
 .foodPrice{position:absolute;bottom:0;right:0;background:#000a;color:#fff;border-radius:12px 0 0 0;padding:9px 14px;font-size:17px;font-weight:bold}
 .foodUnder{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .desc{color:#888;font-size:13px;margin-top:3px}
-.add{background:#e64a19;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:bold;font-size:15px}
+.add{background:#e64a19;color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:bold}
 #cart{position:fixed;bottom:72px;left:16px;right:16px;background:#e64a19;color:#fff;border-radius:16px;padding:16px;display:none;justify-content:space-between;z-index:6;font-weight:bold}
 </style>
 </head>
@@ -50,32 +60,44 @@ h3{margin:10px 16px 14px;font-size:20px}
 
 <div id="home">
 <div class="top">
-<div><div class="brand">🚀 أوردرنا أسرع</div>
-<div class="loc">التوصيل إلى <b>جرمانا 📍</b></div></div>
-<div style="font-size:22px">🔔</div>
+<div class="loc">📍 جرمانا، ريف دمشق</div>
+<div class="more">🚗 المزيد</div>
 </div>
-<div class="search">🔍 ابحث عن مطعم أو أكلة</div>
+<div class="search"><span>🔍 ابحث عن المطاعم والمتاجر</span><span>🎚️</span></div>
+
+<div class="banner">
+<img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000">
+<div class="bannerText">
+<h2>يسعدنا انضمامك 🚀</h2>
+<div>إلى عائلة أوردرنا أسرع!<br>والتوصيل مجاني على أول طلب</div>
+</div>
+<div class="dots">● ○ ○ ○ ○</div>
+</div>
+
 <div class="cats" id="cats"></div>
+
 <div class="filters">
-<div class="chip">⚙️ فرز</div><div class="chip">🏷️ العروض</div>
-<div class="chip">⭐ الأعلى تقييماً</div><div class="chip">⚡ توصيل سريع</div>
+<div class="chip">🏷️ العروض</div>
+<div class="chip">⭐ الأعلى تقييماً</div>
+<div class="chip">⚡ توصيل سريع</div>
 <div class="chip">🛵 توصيل مجاني</div>
 </div>
-<div class="count">تطابق عوامل التصفية<br>لديك مع 5 أماكن</div>
+
+<div class="section"><h3>العروض</h3><span>عرض الكل ‹</span></div>
+<div class="offers" id="offers"></div>
+
+<div class="section" style="margin-top:18px"><h3>كل المطاعم</h3><span>عرض الكل ‹</span></div>
 <div id="list"></div>
 </div>
 
 <div id="store">
 <div class="cover"><img id="coverImg"><button class="back" onclick="goHome()">➜</button></div>
-<div class="box">
-<div class="storeName" id="storeName"></div>
-<div class="meta" id="storeMeta"></div>
-</div>
+<div class="box"><div class="storeName" id="storeName"></div><div class="meta" id="storeMeta"></div></div>
 <div class="filters">
 <div class="chip">الأكثر مبيعاً 🔥</div><div class="chip">الوجبات</div>
 <div class="chip">السندويش</div><div class="chip">الإضافات</div><div class="chip">المشروبات</div>
 </div>
-<h3>الأكثر مبيعاً 🔥</h3>
+<div class="section"><h3>الأكثر مبيعاً 🔥</h3></div>
 <div id="menu"></div>
 </div>
 
@@ -88,15 +110,20 @@ h3{margin:10px 16px 14px;font-size:20px}
 <script>
 const U=id=>"https://images.unsplash.com/photo-"+id+"?w=900";
 const cats=[["برغر","1568901346375-23c9450c58cd"],["فروج","1532550907401-a500c9a57435"],["غربي","1571091718767-18b5b1457add"],["معجنات","1509440159596-0249088772ff"],["بيتزا","1513104890138-7c749659a591"],["حلويات","1551024506-0bccd828d307"],["قهوة","1509042239860-f550ce710b93"]];
-document.getElementById("cats").innerHTML=cats.map((c,i)=>`<div class="cat ${i==3?'on':''}"><img src="${U(c[1])}">${c[0]}</div>`).join("");
+document.getElementById("cats").innerHTML=cats.map(c=>`<div class="cat"><img src="${U(c[1])}">${c[0]}</div>`).join("");
 
 const restaurants=[
-["معجنات المحبة - دويلعة","1513104890138-7c749659a591","4.34","48-53 دقيقة","100 SYP"],
-["مطعم البرغر - جرمانا","1568901346375-23c9450c58cd","4.80","25-35 دقيقة","5,000 SYP"],
-["فروج عالفحم - جرمانا","1532550907401-a500c9a57435","4.90","35-45 دقيقة","6,000 SYP"],
-["بيتزا روما - باب توما","1574071318508-1cdbab80d002","4.60","30-40 دقيقة","7,000 SYP"],
-["حلويات النور - جرمانا","1551024506-0bccd828d307","4.75","15-25 دقيقة","مجاني"]
+["معجنات المحبة - دويلعة","1513104890138-7c749659a591","4.34","48-53 دقيقة","100 SYP","30%"],
+["مطعم البرغر - جرمانا","1568901346375-23c9450c58cd","4.80","25-35 دقيقة","5,000 SYP","30%"],
+["فروج عالفحم - جرمانا","1532550907401-a500c9a57435","4.90","35-45 دقيقة","6,000 SYP","20%"],
+["بيتزا روما - باب توما","1574071318508-1cdbab80d002","4.60","30-40 دقيقة","7,000 SYP","25%"],
+["حلويات النور - جرمانا","1551024506-0bccd828d307","4.75","15-25 دقيقة","مجاني","15%"]
 ];
+document.getElementById("offers").innerHTML=restaurants.map((r,i)=>
+`<div class="offer" onclick="openStore(${i})">
+<div class="offerPhoto"><img src="${U(r[1])}"><div class="discount">حسم ${r[5]}</div></div>
+<div class="offerName">${r[0]}</div><div class="meta">⭐ ${r[2]} • 🛵 ${r[4]}</div></div>`).join("");
+
 document.getElementById("list").innerHTML=restaurants.map((r,i)=>
 `<div class="card" onclick="openStore(${i})">
 <div class="photo"><img src="${U(r[1])}"><div class="heart">♡</div><div class="time">${r[3]}</div></div>
@@ -122,10 +149,8 @@ document.getElementById("storeMeta").innerText="⭐ "+r[2]+" • 🕐 "+r[3]+" �
 document.getElementById("menu").innerHTML=items.map(x=>
 `<div class="food">
 <div class="foodPhoto"><img src="${U(x[2])}"><div class="foodPrice">${x[1].toLocaleString()} ل.س</div></div>
-<div class="foodUnder"><div>
-<div class="name">${x[0]}</div><div class="desc">${x[3]}</div></div>
-<button class="add" onclick="add(${x[1]})">ضيف +</button>
-</div></div>`).join("");
+<div class="foodUnder"><div><div class="name">${x[0]}</div><div class="desc">${x[3]}</div></div>
+<button class="add" onclick="add(${x[1]})">ضيف +</button></div></div>`).join("");
 window.scrollTo(0,0);
 }
 function goHome(){
